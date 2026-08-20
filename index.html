@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Desa Sembon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hijau': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        'coklat': {
+                            50: '#fdf8f0',
+                            100: '#f5e6d0',
+                            200: '#e8cca1',
+                            300: '#d4a574',
+                            400: '#c08b50',
+                            500: '#a87338',
+                            600: '#8b5e2f',
+                            700: '#6d4a26',
+                            800: '#4a3219',
+                            900: '#2d1e0f',
+                        }
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'Georgia', 'serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+        .animate-count-up { animation: countUp 0.6s ease-out forwards; }
+        .animate-slide-down { animation: slideDown 0.5s ease-out forwards; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        .hero-overlay {
+            background: linear-gradient(
+                to bottom,
+                rgba(5, 46, 22, 0.3) 0%,
+                rgba(5, 46, 22, 0.5) 40%,
+                rgba(5, 46, 22, 0.85) 100%
+            );
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-card {
+            transition: all 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .news-card:hover .news-img {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #15803d, #166534);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        .footer-link {
+            transition: all 0.3s ease;
+        }
+        .footer-link:hover {
+            color: #4ade80;
+            padding-left: 4px;
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        .toast {
+            animation: slideDown 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-white text-neutral-800">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(5, 46, 22, 0.6); backdrop-filter: blur(20px);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center group-hover:bg-white/30 transition-all duration-300">
+                        <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-white font-bold text-base lg:text-lg tracking-tight">Desa Sembon</span>
+                        <span class="hidden sm:block text-white/60 text-[10px] tracking-widest uppercase">Kabupaten Kediri</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#" class="nav-link active text-white text-sm font-medium tracking-wide">Beranda</a>
+                    <a href="#" class="nav-link text-white/70 hover:text-white text-sm font-medium tracking-wide">Profil Desa</a>
+                    <a href="#" class="nav-link text-white/70 hover:text-white text-sm font-medium tracking-wide">Pemerintahan</a>
+                    <a href="#" class="nav-link text-white/70 hover:text-white text-sm font-medium tracking-wide">Layanan</a>
+                    <a href="#" class="nav-link text-white/70 hover:text-white text-sm font-medium tracking-wide">Berita</a>
+                    <a href="#" class="nav-link text-white/70 hover:text-white text-sm font-medium tracking-wide">Galeri</a>
+                    <a href="#" class="nav-link text-white/70 hover:text-white text-sm font-medium tracking-wide">Kontak</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-hijau-950/98 backdrop-blur-xl">
+        <div class="flex items-center justify-between p-4 sm:p-6">
+            <span class="text-white font-bold text-lg">Menu</span>
+            <button id="closeMenuBtn" class="w-10 h-10 flex items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <div class="flex flex-col items-center justify-center gap-6 mt-16">
+            <a href="#" class="text-white text-2xl font-medium hover:text-hijau-300 transition-colors">Beranda</a>
+            <a href="#" class="text-white/70 text-2xl font-medium hover:text-hijau-300 transition-colors">Profil Desa</a>
+            <a href="#" class="text-white/70 text-2xl font-medium hover:text-hijau-300 transition-colors">Pemerintahan</a>
+            <a href="#" class="text-white/70 text-2xl font-medium hover:text-hijau-300 transition-colors">Layanan</a>
+            <a href="#" class="text-white/70 text-2xl font-medium hover:text-hijau-300 transition-colors">Berita</a>
+            <a href="#" class="text-white/70 text-2xl font-medium hover:text-hijau-300 transition-colors">Galeri</a>
+            <a href="#" class="text-white/70 text-2xl font-medium hover:text-hijau-300 transition-colors">Kontak</a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative h-[100vh] min-h-[600px] max-h-[900px] flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <img 
+            src="https://picsum.photos/seed/javanese-temple-village/1920/1080.jpg" 
+            alt="Desa Sembon" 
+            class="absolute inset-0 w-full h-full object-cover"
+        >
+        <!-- Overlay -->
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-hijau-400/50 to-transparent"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 sm:mb-8 animate-fade-up" style="opacity:0;">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-hijau-300"></i>
+                <span class="text-white/90 text-xs sm:text-sm font-medium tracking-wide">Kabupaten Kediri, Jawa Timur</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white leading-[0.95] tracking-tight mb-4 sm:mb-6 animate-fade-up delay-100" style="opacity:0;">
+                Selamat Datang<br>
+                <span class="italic text-hijau-200">di Desa Sembon</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-white/70 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10 animate-fade-up delay-200" style="opacity:0;">
+                Desa yang asri dan sejahtera dengan kekayaan budaya Jawa, 
+                keindahan alam pegunungan, dan masyarakat yang harmonis.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 animate-fade-up delay-300" style="opacity:0;">
+                <a href="#" class="btn-primary px-8 py-3.5 rounded-full text-white text-sm font-semibold tracking-wide flex items-center gap-2">
+                    Jelajahi Desa
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#" class="px-8 py-3.5 rounded-full bg-white/10 border border-white/25 text-white text-sm font-semibold tracking-wide hover:bg-white/20 transition-all duration-300 flex items-center gap-2">
+                    <i data-lucide="play-circle" class="w-4 h-4"></i>
+                    Video Profil
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-up delay-500" style="opacity:0;">
+            <span class="text-white/40 text-[10px] tracking-widest uppercase">Scroll</span>
+            <div class="w-5 h-8 rounded-full border-2 border-white/30 flex items-start justify-center p-1">
+                <div class="w-1 h-2 rounded-full bg-white/60 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATISTICS SECTION ==================== -->
+    <section class="relative z-10 -mt-16 sm:-mt-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Stat 1: Penduduk -->
+                <div class="stat-card rounded-2xl p-6 sm:p-8 text-center shadow-lg border border-hijau-100/50 animate-count-up delay-100" style="opacity:0;">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-hijau-50 flex items-center justify-center">
+                        <i data-lucide="users" class="w-7 h-7 text-hijau-600"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-bold text-hijau-800 mb-1" data-count="4250">0</div>
+                    <div class="text-xs sm:text-sm text-neutral-500 font-medium tracking-wide">Jiwa Penduduk</div>
+                </div>
+
+                <!-- Stat 2: Kepala Keluarga -->
+                <div class="stat-card rounded-2xl p-6 sm:p-8 text-center shadow-lg border border-hijau-100/50 animate-count-up delay-200" style="opacity:0;">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-coklat-50 flex items-center justify-center">
+                        <i data-lucide="home" class="w-7 h-7 text-coklat-500"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-bold text-hijau-800 mb-1" data-count="1200">0</div>
+                    <div class="text-xs sm:text-sm text-neutral-500 font-medium tracking-wide">Kepala Keluarga</div>
+                </div>
+
+                <!-- Stat 3: Luas Wilayah -->
+                <div class="stat-card rounded-2xl p-6 sm:p-8 text-center shadow-lg border border-hijau-100/50 animate-count-up delay-300" style="opacity:0;">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-hijau-50 flex items-center justify-center">
+                        <i data-lucide="map" class="w-7 h-7 text-hijau-600"></i>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-bold text-hijau-800 mb-1" data-count="850">0</div>
+                    <div class="text-xs sm:text-sm text-neutral-500 font-medium tracking-wide">Hektar Luas Wilayah</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BERITA & PENGUMUMAN ==================== -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-stone-50">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-12 sm:mb-16">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hijau-100/60 border border-hijau-200/50 mb-4">
+                    <i data-lucide="newspaper" class="w-3.5 h-3.5 text-hijau-700"></i>
+                    <span class="text-hijau-800 text-[11px] font-bold tracking-widest uppercase">Informasi Terkini</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight leading-[0.95] mb-4">
+                    Berita & Pengumuman<br><span class="italic text-hijau-700">Terbaru</span>
+                </h2>
+                <p class="text-neutral-500 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                    Tetap update dengan informasi terbaru seputar kegiatan dan program pembangunan Desa Sembon.
+                </p>
+            </div>
+
+            <!-- News Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- News Card 1 -->
+                <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-neutral-100 group cursor-pointer">
+                    <div class="relative aspect-[16/10] overflow-hidden">
+                        <img src="https://picsum.photos/seed/health-center-village/600/375.jpg" alt="Puskesmas" class="news-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full bg-hijau-600 text-white text-[10px] font-bold tracking-widest uppercase">Kesehatan</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 rounded-full bg-white/90 text-neutral-700 text-[10px] font-semibold">15 Agu 2025</span>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="font-bold text-neutral-900 text-base sm:text-lg leading-snug mb-2 group-hover:text-hijau-700 transition-colors">
+                            Pusat Kesehatan Pembangunan Desa Sembon Resmi Dibuka
+                        </h3>
+                        <p class="text-neutral-500 text-sm leading-relaxed mb-4 line-clamp-3">
+                            Fasilitas puskesmas baru telah diresmikan untuk melayani kebutuhan kesehatan masyarakat Desa Sembon dan sekitarnya dengan layanan lengkap.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-hijau-100 flex items-center justify-center">
+                                    <i data-lucide="user" class="w-3.5 h-3.5 text-hijau-700"></i>
+                                </div>
+                                <span class="text-neutral-500 text-xs font-medium">Admin Desa</span>
+                            </div>
+                            <span class="text-hijau-600 text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Baca <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-neutral-100 group cursor-pointer">
+                    <div class="relative aspect-[16/10] overflow-hidden">
+                        <img src="https://picsum.photos/seed/street-lights-road/600/375.jpg" alt="Lampu Jalan" class="news-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full bg-coklat-500 text-white text-[10px] font-bold tracking-widest uppercase">Infrastruktur</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 rounded-full bg-white/90 text-neutral-700 text-[10px] font-semibold">10 Agu 2025</span>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="font-bold text-neutral-900 text-base sm:text-lg leading-snug mb-2 group-hover:text-hijau-700 transition-colors">
+                            Fasilitas Lampu Parit Jalan Desa Sembon Telah Terpasang
+                        </h3>
+                        <p class="text-neutral-500 text-sm leading-relaxed mb-4 line-clamp-3">
+                            Program pemasangan lampu jalan di sepanjang parit desa telah selesai, meningkatkan keamanan dan kenyamanan warga di malam hari.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-hijau-100 flex items-center justify-center">
+                                    <i data-lucide="user" class="w-3.5 h-3.5 text-hijau-700"></i>
+                                </div>
+                                <span class="text-neutral-500 text-xs font-medium">Admin Desa</span>
+                            </div>
+                            <span class="text-hijau-600 text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Baca <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article class="news-card bg-white rounded-2xl overflow-hidden shadow-sm border border-neutral-100 group cursor-pointer">
+                    <div class="relative aspect-[16/10] overflow-hidden">
+                        <img src="https://picsum.photos/seed/social-service-community/600/375.jpg" alt="Layanan Sosial" class="news-img w-full h-full object-cover transition-transform duration-500">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full bg-hijau-600 text-white text-[10px] font-bold tracking-widest uppercase">Sosial</span>
+                        </div>
+                        <div class="absolute top-3 right-3">
+                            <span class="px-2.5 py-1 rounded-full bg-white/90 text-neutral-700 text-[10px] font-semibold">05 Agu 2025</span>
+                        </div>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="font-bold text-neutral-900 text-base sm:text-lg leading-snug mb-2 group-hover:text-hijau-700 transition-colors">
+                            Peduli dan Layani Sosial Masyarakat Desa Sembon
+                        </h3>
+                        <p class="text-neutral-500 text-sm leading-relaxed mb-4 line-clamp-3">
+                            Kegiatan sosial berupa bantuan kepada warga kurang mampu dan lansia terus dilakukan secara berkala oleh karang taruna desa.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-hijau-100 flex items-center justify-center">
+                                    <i data-lucide="user" class="w-3.5 h-3.5 text-hijau-700"></i>
+                                </div>
+                                <span class="text-neutral-500 text-xs font-medium">Admin Desa</span>
+                            </div>
+                            <span class="text-hijau-600 text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                                Baca <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- View All Button -->
+            <div class="text-center mt-10 sm:mt-12">
+                <a href="#" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border-2 border-hijau-700 text-hijau-700 text-sm font-semibold tracking-wide hover:bg-hijau-700 hover:text-white transition-all duration-300">
+                    Lihat Semua Berita
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TENTANG DESA & KONTAK ==================== -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+
+                <!-- Tentang Desa -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hijau-100/60 border border-hijau-200/50 mb-4">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-hijau-700"></i>
+                        <span class="text-hijau-800 text-[11px] font-bold tracking-widest uppercase">Tentang Kami</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-medium text-neutral-900 tracking-tight leading-[0.95] mb-6">
+                        Mengenal Lebih Dekat<br><span class="italic text-hijau-700">Desa Sembon</span>
+                    </h2>
+                    <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mb-5">
+                        Desa Sembon merupakan salah satu desa yang terletak di Kabupaten Kediri, Jawa Timur. 
+                        Dengan keindahan alam pegunungan dan kekayaan budaya Jawa, desa ini menjadi tempat 
+                        tinggal yang nyaman dan sejahtera bagi masyarakatnya.
+                    </p>
+                    <p class="text-neutral-600 text-sm sm:text-base leading-relaxed mb-8">
+                        Sebagian besar masyarakat Desa Sembon bermata pencaharian sebagai petani dan peternak. 
+                        Desa ini terus berkembang dengan berbagai program pembangunan yang bertujuan 
+                        meningkatkan kualitas hidup warga.
+                    </p>
+
+                    <!-- Feature List -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-hijau-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="trees" class="w-4 h-4 text-hijau-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Alam Asri</h4>
+                                <p class="text-neutral-500 text-xs leading-relaxed">Dikelilingi pegunungan hijau dan udara segar</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-coklat-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="palette" class="w-4 h-4 text-coklat-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Budaya Jawa</h4>
+                                <p class="text-neutral-500 text-xs leading-relaxed">Melestarikan tradisi dan budaya lokal Jawa</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-hijau-50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i data-lucide="heart-handshake" class="w-4 h-4 text-hijau-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Masyarakat Harmonis</h4>
+                                <p class="text-neutral-500 text-xs leading-relaxed">Gotong royong dan kebersamaan menjadi budaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kontak & Peta -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hijau-100/60 border border-hijau-200/50 mb-4">
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-hijau-700"></i>
+                        <span class="text-hijau-800 text-[11px] font-bold tracking-widest uppercase">Hubungi Kami</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-medium text-neutral-900 tracking-tight leading-[0.95] mb-6">
+                        Kontak &<br><span class="italic text-hijau-700">Lokasi Desa</span>
+                    </h2>
+
+                    <!-- Contact Info -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-50 border border-neutral-100">
+                            <div class="w-10 h-10 rounded-lg bg-hijau-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-hijau-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Alamat</h4>
+                                <p class="text-neutral-500 text-xs leading-relaxed">Desa Sembon, Kecamatan Sembon, Kabupaten Kediri, Jawa Timur</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-50 border border-neutral-100">
+                            <div class="w-10 h-10 rounded-lg bg-hijau-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-hijau-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Telepon</h4>
+                                <p class="text-neutral-500 text-xs">(0354) 123456</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-50 border border-neutral-100">
+                            <div class="w-10 h-10 rounded-lg bg-hijau-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-hijau-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Email</h4>
+                                <p class="text-neutral-500 text-xs">desasembon@kedirikab.go.id</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-xl bg-stone-50 border border-neutral-100">
+                            <div class="w-10 h-10 rounded-lg bg-hijau-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-hijau-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-neutral-900 text-sm mb-0.5">Jam Pelayanan</h4>
+                                <p class="text-neutral-500 text-xs">Senin - Jumat: 08.00 - 15.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-stone-100 border border-neutral-200">
+                        <img src="https://picsum.photos/seed/village-map-aerial/800/500.jpg" alt="Peta Lokasi" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-hijau-600 flex items-center justify-center shadow-lg">
+                                    <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <p class="text-hijau-800 text-xs font-bold tracking-wide">Desa Sembon</p>
+                                <p class="text-hijau-600/70 text-[10px] mt-0.5">Kabupaten Kediri</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-hijau-950 text-white pt-16 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
+                <!-- Col 1: Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-5 h-5 text-hijau-300"></i>
+                        </div>
+                        <span class="font-bold text-lg">Desa Sembon</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-6">
+                        Melayani masyarakat dengan sepenuh hati untuk Desa Sembon yang lebih maju dan sejahtera.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-hijau-600 hover:border-hijau-600 transition-all duration-300">
+                            <i data-lucide="facebook" class="w-4 h-4 text-white/70"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-hijau-600 hover:border-hijau-600 transition-all duration-300">
+                            <i data-lucide="instagram" class="w-4 h-4 text-white/70"></i>
+                        </a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-hijau-600 hover:border-hijau-600 transition-all duration-300">
+                            <i data-lucide="youtube" class="w-4 h-4 text-white/70"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Tautan Cepat -->
+                <div>
+                    <h4 class="font-bold text-sm tracking-wide mb-4 text-white/90">Tautan Cepat</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Beranda</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Profil Desa</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Pemerintahan</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Layanan Publik</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Galeri Foto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Layanan -->
+                <div>
+                    <h4 class="font-bold text-sm tracking-wide mb-4 text-white/90">Layanan</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Surat Keterangan</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Data Kependudukan</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Perizinan</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Pengaduan</a></li>
+                        <li><a href="#" class="footer-link text-white/50 text-sm inline-block">Info BPJS</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Kontak -->
+                <div>
+                    <h4 class="font-bold text-sm tracking-wide mb-4 text-white/90">Kontak</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-hijau-400 mt-0.5 flex-shrink-0"></i>
+                            <span class="text-white/50 text-sm">Desa Sembon, Kediri, Jawa Timur</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-hijau-400 flex-shrink-0"></i>
+                            <span class="text-white/50 text-sm">(0354) 123456</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-hijau-400 flex-shrink-0"></i>
+                            <span class="text-white/50 text-sm">desasembon@kedirikab.go.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-white/10 pt-8">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-white/30 text-xs text-center sm:text-left">
+                        © 2025 Desa Sembon. Hak Cipta Dilindungi.
+                    </p>
+                    <p class="text-white/20 text-[10px] tracking-wide">
+                        Dibuat dengan <i data-lucide="heart" class="w-3 h-3 inline text-red-400"></i> untuk masyarakat Desa Sembon
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BACK TO TOP ==================== -->
+    <button id="backToTop" class="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-hijau-600 text-white shadow-lg flex items-center justify-center opacity-0 translate-y-4 transition-all duration-300 hover:bg-hijau-700 hover:shadow-xl" style="pointer-events: none;">
+        <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ---- Mobile Menu ----
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ---- Navbar scroll effect ----
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                navbar.style.background = 'rgba(5, 46, 22, 0.95)';
+                navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.2)';
+            } else {
+                navbar.style.background = 'rgba(5, 46, 22, 0.6)';
+                navbar.style.boxShadow = 'none';
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // ---- Back to Top ----
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 600) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ---- Counter Animation ----
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+
+                    // Ease out cubic
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(easeOut * target);
+
+                    counter.textContent = current.toLocaleString('id-ID');
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString('id-ID');
+                    }
+                }
+
+                requestAnimationFrame(updateCounter);
+            });
+        }
+
+        // ---- Intersection Observer for animations ----
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const animationObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Trigger counter animation when stat section is visible
+                    if (entry.target.querySelector('[data-count]')) {
+                        animateCounters();
+                    }
+                    // Make animated elements visible
+                    entry.target.querySelectorAll('.animate-fade-up, .animate-count-up, .animate-slide-down').forEach(el => {
+                        el.style.opacity = '1';
+                    });
+                    animationObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe sections
+        document.querySelectorAll('section').forEach(section => {
+            animationObserver.observe(section);
+        });
+
+        // Also trigger hero animations on load
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.animate-fade-up, .animate-slide-down').forEach(el => {
+                el.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>
