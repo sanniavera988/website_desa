@@ -1,669 +1,190 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import Icon from "./icon";
 
 function Navbar() {
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
-  const menus = [
+  const navItems = [
+
     {
-      path: "/",
-      label: "Beranda",
-      icon: "⌂",
+      name: "Beranda",
+      path: "/home",
     },
     {
+      name: "Profil",
       path: "/profil",
-      label: "Profil Desa",
-      icon: "▣",
     },
     {
+      name: "Berita",
       path: "/berita",
-      label: "Berita & Pengumuman",
-      icon: "▤",
     },
     {
+      name: "Layanan",
       path: "/layanan",
-      label: "Layanan Online",
-      icon: "▦",
     },
     {
+      name: "Transparansi",
       path: "/transparansi",
-      label: "Transparansi",
-      icon: "▥",
     },
     {
+      name: "Kontak",
       path: "/kontak",
-      label: "Kontak & Aspirasi",
-      icon: "✉",
     },
   ];
 
-  const closeMobileMenu = () => {
-    setIsMobileOpen(false);
-  };
+  const linkClass = ({ isActive }) =>
+    `relative px-3 py-2 text-sm font-medium transition duration-300 ${
+      isActive
+        ? "text-blue-600"
+        : "text-gray-700 hover:text-blue-600"
+    }`;
 
   return (
-    <>
-      <header className="navbar">
-        <div className="navbar-container">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
 
-          {/* =========================
-              LOGO / BRAND
-          ========================== */}
-          <NavLink
-            to="/"
-            className="brand"
-            onClick={closeMobileMenu}
-          >
-            <div className="brand-logo">
-              DS
-            </div>
+      <div className="container mx-auto px-6">
 
-            <div className="brand-text">
-              <strong>Desa Sembon</strong>
+        <div className="h-20 flex items-center justify-between">
 
-              <span>
-                Kecamatan Karangrejo
-              </span>
-            </div>
-          </NavLink>
+         {/* ================= LOGO ================= */}
+            <div className="flex items-center gap-3">
 
-
-          {/* =========================
-              DESKTOP NAVIGATION
-          ========================== */}
-          <nav className="nav-menu">
-            {menus.map((menu) => (
-              <NavLink
-                key={menu.path}
-                to={menu.path}
-                end={menu.path === "/"}
-                className={({ isActive }) =>
-                  `nav-item ${isActive ? "active" : ""}`
-                }
+              {/* Logo - Klik untuk Login Dashboard */}
+              <button
+                type="button"
+                onClick={() => navigate("/login")}
+                className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-md overflow-hidden p-1 hover:scale-105 transition duration-200 cursor-pointer"
+                title="Login Dashboard"
               >
-                <span className="nav-icon">
-                  {menu.icon}
-                </span>
+                <img
+                  src="/logokab.jpg"
+                  alt="Logo Desa Sembon"
+                  className="w-full h-full object-contain"
+                />
+              </button>
 
-                <span className="nav-label">
-                  {menu.label}
-                </span>
+              {/* Nama Desa - Klik untuk Beranda */}
+              <NavLink
+                to="/login"
+                onClick={() => setIsOpen(false)}
+              >
+                <div>
+                  <h1 className="text-lg font-bold text-gray-900 leading-tight">
+                    Desa Sembon
+                  </h1>
+
+                  <p className="text-[11px] text-gray-500 font-medium">
+                    Website Resmi Desa Sembon
+                  </p>
+                </div>
+              </NavLink>
+
+            </div>
+
+          {/* ================= DESKTOP MENU ================= */}
+          <nav className="hidden lg:flex items-center gap-1">
+
+            {navItems.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={linkClass}
+              >
+                {({ isActive }) => (
+                  <>
+                    {item.name}
+
+                    {/* Active indicator */}
+                    <span
+                      className={`absolute left-3 right-3 -bottom-1 h-0.5 rounded-full bg-blue-600 transition-all duration-300 ${
+                        isActive
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-0"
+                      }`}
+                    />
+                  </>
+                )}
               </NavLink>
             ))}
+
           </nav>
 
+          {/* ================= DESKTOP BUTTON ================= */}
+          <div className="hidden lg:block">
 
-          {/* =========================
-              MOBILE BUTTON
-          ========================== */}
+            <NavLink
+              to="/kontak"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition duration-300 shadow-sm"
+            >
+              Hubungi Kami
+              <Icon name="arrowRight" className="h-4 w-4" />
+            </NavLink>
+
+          </div>
+
+          {/* ================= MOBILE BUTTON ================= */}
           <button
-            className={`mobile-menu ${
-              isMobileOpen ? "open" : ""
-            }`}
-            onClick={() =>
-              setIsMobileOpen(!isMobileOpen)
-            }
-            aria-label="Buka menu"
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className="lg:hidden w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-gray-700 hover:bg-gray-200 transition"
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
           >
-            <span></span>
-            <span></span>
-            <span></span>
+
+            {isOpen ? (
+              /* Close Icon */
+              <Icon name="close" />
+            ) : (
+              /* Menu Icon */
+              <Icon name="menu" />
+            )}
+
           </button>
 
         </div>
 
+        {/* ================= MOBILE MENU ================= */}
+        {isOpen && (
+          <div className="lg:hidden border-t border-gray-100 py-4">
 
-        {/* =========================
-            MOBILE NAVIGATION
-        ========================== */}
-        <div
-          className={`mobile-nav ${
-            isMobileOpen ? "show" : ""
-          }`}
-        >
-          <div className="mobile-nav-inner">
+            <nav className="flex flex-col gap-1">
 
-            {menus.map((menu) => (
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `px-4 py-3 rounded-lg text-sm font-medium transition ${
+                      isActive
+                        ? "bg-blue-50 text-blue-600"
+                        : "text-gray-700 hover:bg-gray-50 hover:text-blue-600"
+                    }`
+                  }
+                >
+                  {item.name}
+                </NavLink>
+              ))}
+
+              {/* Mobile CTA */}
               <NavLink
-                key={menu.path}
-                to={menu.path}
-                end={menu.path === "/"}
-                onClick={closeMobileMenu}
-                className={({ isActive }) =>
-                  `mobile-nav-item ${
-                    isActive ? "active" : ""
-                  }`
-                }
-              >
-                <span className="mobile-nav-icon">
-                  {menu.icon}
-                </span>
-
-                <span>
-                  {menu.label}
-                </span>
+                to="/kontak"
+                onClick={() => setIsOpen(false)}
+                className="mt-3 flex items-center justify-center gap-2 px-5 py-3 bg-black text-white rounded-lg text-sm font-semibold hover:bg-gray-800 transition">
+                Hubungi Kami
+                <Icon name="arrowRight" className="h-4 w-4" />
               </NavLink>
-            ))}
+
+            </nav>
 
           </div>
-        </div>
-      </header>
+        )}
 
+      </div>
 
-      {/* =========================
-          NAVBAR CSS
-      ========================== */}
-      <style>{`
-
-        /* =====================================
-           RESET
-        ====================================== */
-
-        .navbar,
-        .navbar * {
-          box-sizing: border-box;
-        }
-
-
-        /* =====================================
-           NAVBAR UTAMA
-        ====================================== */
-
-        .navbar {
-          position: sticky;
-          top: 0;
-          left: 0;
-          width: 100%;
-          z-index: 9999;
-
-          background: rgba(255, 255, 255, 0.96);
-
-          border-bottom: 1px solid #e5e7eb;
-
-          box-shadow:
-            0 4px 20px rgba(0, 0, 0, 0.06);
-
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-        }
-
-
-        /* =====================================
-           CONTAINER
-        ====================================== */
-
-        .navbar-container {
-          width: 100%;
-          max-width: 1400px;
-
-          min-height: 82px;
-
-          margin: 0 auto;
-          padding: 0 32px;
-
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-
-          gap: 30px;
-        }
-
-
-        /* =====================================
-           BRAND
-        ====================================== */
-
-        .brand {
-          display: flex;
-          align-items: center;
-
-          gap: 12px;
-
-          text-decoration: none;
-
-          flex-shrink: 0;
-        }
-
-
-        /* =====================================
-           LOGO
-        ====================================== */
-
-        .brand-logo {
-          width: 50px;
-          height: 50px;
-
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          border-radius: 14px;
-
-          background:
-            linear-gradient(
-              135deg,
-              #003a8c,
-              #1565c0
-            );
-
-          color: white;
-
-          font-size: 18px;
-          font-weight: 800;
-
-          letter-spacing: 1px;
-
-          box-shadow:
-            0 6px 15px rgba(0, 58, 140, 0.25);
-        }
-
-
-        /* =====================================
-           BRAND TEXT
-        ====================================== */
-
-        .brand-text {
-          display: flex;
-          flex-direction: column;
-
-          line-height: 1.2;
-        }
-
-
-        .brand-text strong {
-          color: #111827;
-
-          font-size: 17px;
-          font-weight: 800;
-
-          white-space: nowrap;
-        }
-
-
-        .brand-text span {
-          margin-top: 4px;
-
-          color: #6b7280;
-
-          font-size: 11px;
-          font-weight: 500;
-
-          white-space: nowrap;
-        }
-
-
-        /* =====================================
-           DESKTOP MENU
-        ====================================== */
-
-        .nav-menu {
-          display: flex;
-          align-items: center;
-          justify-content: flex-end;
-
-          gap: 5px;
-
-          flex: 1;
-        }
-
-
-        /* =====================================
-           NAV ITEM
-        ====================================== */
-
-        .nav-item {
-          position: relative;
-
-          display: flex;
-          align-items: center;
-
-          gap: 7px;
-
-          padding: 11px 13px;
-
-          border-radius: 10px;
-
-          text-decoration: none;
-
-          color: #4b5563;
-
-          font-size: 13px;
-          font-weight: 600;
-
-          transition:
-            color 0.25s ease,
-            background 0.25s ease,
-            transform 0.25s ease;
-        }
-
-
-        /* =====================================
-           ICON
-        ====================================== */
-
-        .nav-icon {
-          width: 20px;
-          height: 20px;
-
-          display: flex;
-          align-items: center;
-          justify-content: center;
-
-          font-size: 17px;
-
-          color: #6b7280;
-
-          transition: 0.25s ease;
-        }
-
-
-        /* =====================================
-           HOVER
-        ====================================== */
-
-        .nav-item:hover {
-          color: #003a8c;
-
-          background: #eff6ff;
-
-          transform: translateY(-1px);
-        }
-
-
-        .nav-item:hover .nav-icon {
-          color: #003a8c;
-        }
-
-
-        /* =====================================
-           ACTIVE
-        ====================================== */
-
-        .nav-item.active {
-          color: #ffffff;
-
-          background:
-            linear-gradient(
-              135deg,
-              #003a8c,
-              #1565c0
-            );
-
-          box-shadow:
-            0 5px 14px rgba(0, 58, 140, 0.22);
-        }
-
-
-        .nav-item.active .nav-icon {
-          color: #ffffff;
-        }
-
-
-        /* =====================================
-           MOBILE BUTTON
-        ====================================== */
-
-        .mobile-menu {
-          display: none;
-
-          width: 44px;
-          height: 44px;
-
-          border: none;
-
-          border-radius: 10px;
-
-          background: #eff6ff;
-
-          cursor: pointer;
-
-          align-items: center;
-          justify-content: center;
-
-          flex-direction: column;
-
-          gap: 5px;
-
-          padding: 0;
-        }
-
-
-        .mobile-menu span {
-          display: block;
-
-          width: 21px;
-          height: 2px;
-
-          background: #003a8c;
-
-          border-radius: 10px;
-
-          transition: 0.3s ease;
-        }
-
-
-        /* =====================================
-           MOBILE BUTTON OPEN
-        ====================================== */
-
-        .mobile-menu.open span:nth-child(1) {
-          transform:
-            translateY(7px)
-            rotate(45deg);
-        }
-
-
-        .mobile-menu.open span:nth-child(2) {
-          opacity: 0;
-        }
-
-
-        .mobile-menu.open span:nth-child(3) {
-          transform:
-            translateY(-7px)
-            rotate(-45deg);
-        }
-
-
-        /* =====================================
-           MOBILE NAV
-        ====================================== */
-
-        .mobile-nav {
-          display: none;
-
-          border-top: 1px solid #e5e7eb;
-
-          background: white;
-        }
-
-
-        .mobile-nav-inner {
-          padding: 12px 20px 20px;
-
-          display: flex;
-          flex-direction: column;
-
-          gap: 5px;
-        }
-
-
-        .mobile-nav-item {
-          display: flex;
-          align-items: center;
-
-          gap: 12px;
-
-          padding: 13px 15px;
-
-          border-radius: 10px;
-
-          text-decoration: none;
-
-          color: #4b5563;
-
-          font-size: 14px;
-          font-weight: 600;
-
-          transition: 0.25s ease;
-        }
-
-
-        .mobile-nav-icon {
-          width: 24px;
-
-          text-align: center;
-
-          font-size: 18px;
-        }
-
-
-        .mobile-nav-item:hover {
-          background: #eff6ff;
-
-          color: #003a8c;
-        }
-
-
-        .mobile-nav-item.active {
-          background:
-            linear-gradient(
-              135deg,
-              #003a8c,
-              #1565c0
-            );
-
-          color: white;
-        }
-
-
-        /* =====================================
-           TABLET
-        ====================================== */
-
-        @media (max-width: 1150px) {
-
-          .navbar-container {
-            padding: 0 20px;
-          }
-
-          .nav-item {
-            padding: 10px 9px;
-
-            font-size: 12px;
-          }
-
-          .nav-icon {
-            font-size: 15px;
-          }
-
-          .brand-text strong {
-            font-size: 15px;
-          }
-
-        }
-
-
-        /* =====================================
-           MOBILE
-        ====================================== */
-
-        @media (max-width: 900px) {
-
-          .navbar-container {
-            min-height: 72px;
-
-            padding:
-              0 18px;
-          }
-
-
-          .brand-logo {
-            width: 44px;
-            height: 44px;
-
-            border-radius: 12px;
-
-            font-size: 16px;
-          }
-
-
-          .brand-text strong {
-            font-size: 15px;
-          }
-
-
-          .brand-text span {
-            font-size: 10px;
-          }
-
-
-          /* Hide desktop menu */
-
-          .nav-menu {
-            display: none;
-          }
-
-
-          /* Show mobile button */
-
-          .mobile-menu {
-            display: flex;
-          }
-
-
-          /* Show mobile menu */
-
-          .mobile-nav.show {
-            display: block;
-          }
-
-        }
-
-
-        /* =====================================
-           SMALL MOBILE
-        ====================================== */
-
-        @media (max-width: 480px) {
-
-          .navbar-container {
-            padding: 0 14px;
-          }
-
-
-          .brand {
-            gap: 9px;
-          }
-
-
-          .brand-logo {
-            width: 42px;
-            height: 42px;
-
-            border-radius: 11px;
-          }
-
-
-          .brand-text strong {
-            font-size: 14px;
-          }
-
-
-          .brand-text span {
-            font-size: 9px;
-          }
-
-
-          .mobile-menu {
-            width: 42px;
-            height: 42px;
-          }
-
-        }
-
-      `}</style>
-    </>
+    </header>
   );
 }
 

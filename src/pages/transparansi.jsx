@@ -1,163 +1,45 @@
+import { useNavigate } from "react-router-dom";
+import { useAppContext } from "../hooks/useAppContext";
+import Icon from "../components/icon";
+
 function Transparansi() {
+  const navigate = useNavigate();
+  const { transparansi: dataTransparansi } = useAppContext();
+  const transparansi = dataTransparansi.filter((item) => item.status === "Dipublikasikan");
+
   return (
-    <div className="page">
-
-      <section className="page-header">
-
-        <div className="container">
-
-          <span>
-            KETERBUKAAN INFORMASI
-          </span>
-
-          <h1>
-            Transparansi Desa
-          </h1>
-
-          <p>
-            Informasi pengelolaan keuangan
-            dan pembangunan Desa Sembon.
-          </p>
-
-        </div>
-
-      </section>
-
-      <section className="section">
-
-        <div className="container">
-
-          <div className="finance-summary">
-
-            <div className="finance-card">
-              <span>
-                TOTAL ANGGARAN
-              </span>
-
-              <strong>
-                Rp 2.450.000.000
-              </strong>
-
-              <small>
-                Tahun Anggaran 2026
-              </small>
-            </div>
-
-            <div className="finance-card">
-              <span>
-                REALISASI
-              </span>
-
-              <strong>
-                Rp 1.625.000.000
-              </strong>
-
-              <small>
-                66,3% dari anggaran
-              </small>
-            </div>
-
-            <div className="finance-card blue">
-              <span>
-                SISA ANGGARAN
-              </span>
-
-              <strong>
-                Rp 825.000.000
-              </strong>
-
-              <small>
-                33,7% dari anggaran
-              </small>
-            </div>
-
-          </div>
-
-          <div className="table-card">
-
-            <div className="table-header">
-
-              <div>
-                <span className="small-label">
-                  DOKUMEN
-                </span>
-
-                <h2>
-                  Dokumen Transparansi
-                </h2>
-              </div>
-
-              <button className="btn-primary">
-                Unduh Semua
-              </button>
-
-            </div>
-
-            <div className="document-list">
-
-              <div className="document-row">
-
-                <div>
-                  <strong>
-                    APBDes Tahun 2026
-                  </strong>
-
-                  <span>
-                    Dokumen Anggaran Pendapatan dan Belanja Desa
-                  </span>
+    <main className="page">
+          <section className="bg-gray-50 pt-6 pb-8">
+            <div className="container mx-auto px-6">
+              {transparansi.length === 0 ? (
+                <p className="mt-10 text-center text-gray-500">Belum ada data transparansi yang dipublikasikan.</p>
+              ) : (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mt-6">
+                  {transparansi.map((item) => (
+                    <article key={item.id} className="rounded-2xl bg-white p-7 shadow-sm transition hover:shadow-lg">
+                      <div className="mb-5 flex items-start justify-between gap-4">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
+                          <Icon name={item.kategori === "Pembangunan" ? "building" : "money"} className="h-6 w-6 text-blue-600" />
+                        </div>
+                        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{item.kategori || "Transparansi"}</span>
+                      </div>
+                      <h2 className="text-xl font-bold text-gray-900">{item.judul}</h2>
+                      <p className="mt-3 text-2xl font-bold text-blue-600">{item.jumlah}</p>
+                      {item.tahun && <p className="mt-2 text-sm text-gray-500">Tahun {item.tahun}{item.tanggal ? ` · ${item.tanggal}` : ""}</p>}
+                      {item.keterangan && <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-gray-600">{item.keterangan}</p>}
+                    </article>
+                  ))}
                 </div>
-
-                <button>
-                  PDF ↓
-                </button>
-
-              </div>
-
-              <div className="document-row">
-
-                <div>
-                  <strong>
-                    Laporan Realisasi Anggaran
-                  </strong>
-
-                  <span>
-                    Laporan realisasi penggunaan anggaran
-                  </span>
-                </div>
-
-                <button>
-                  PDF ↓
-                </button>
-
-              </div>
-
-              <div className="document-row">
-
-                <div>
-                  <strong>
-                    Rencana Kerja Pemerintah Desa
-                  </strong>
-
-                  <span>
-                    Dokumen perencanaan pembangunan desa
-                  </span>
-                </div>
-
-                <button>
-                  PDF ↓
-                </button>
-
-              </div>
-
+              )}
             </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-    </div>
+          </section>
+          <section className="bg-white py-16">
+            <div className="container mx-auto px-6 text-center">
+              <h2 className="text-3xl font-bold text-gray-900">Memiliki Pertanyaan Mengenai Anggaran Desa?</h2>
+              <button onClick={() => navigate("/kontak")} className="mt-6 rounded-lg bg-blue-600 px-7 py-3 font-semibold text-white transition hover:bg-blue-700">Hubungi Pemerintah Desa</button>
+            </div>
+          </section>
+        </main>
   );
 }
 

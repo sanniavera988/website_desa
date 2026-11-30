@@ -1,0 +1,164 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                   🚀 QUICK START GUIDE - MULAI DALAM 5 MENIT              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+🎯 TUJUAN
+═════════════════════════════════════════════════════════════════════════════
+Admin dapat edit konten website → Otomatis tampil di website & dashboard!
+
+
+⚡ 5 MENIT SETUP
+═════════════════════════════════════════════════════════════════════════════
+
+LANGKAH 1: Jalankan aplikasi (1 menit)
+──────────────────────────────────────
+$ cd "C:\Users\sania\WEB DESA SEMBON"
+$ npm run dev
+
+Tunggu sampai muncul:
+  ➜  Local:   http://localhost:5173/
+
+
+LANGKAH 2: Login ke admin (1 menit)
+────────────────────────────────────
+Buka browser: http://localhost:5173/login
+
+Login credentials:
+  Email: admin@desa.com
+  Password: (sesuai dengan setup Firebase Anda)
+
+Atau skip login jika belum setup, akses langsung:
+  http://localhost:5173/admin/main
+
+
+LANGKAH 3: Edit konten di Admin Dashboard (2 menit)
+─────────────────────────────────────────────────
+URL: http://localhost:5173/admin/main
+
+PILIH TAB:
+  1️⃣  "Profil Desa"
+      - Edit: Nama Desa, Kepala Desa, Jumlah Penduduk, Visi, Misi
+      - Klik: "Simpan Perubahan"
+      
+  2️⃣  "Konten Website"
+      - Edit: Hero, Tentang Desa, Statistik, Layanan
+      - Klik: "Simpan Perubahan"
+      
+  3️⃣  "Berita"
+      - Klik: "Tambah Berita" → Isi form → "Simpan"
+      
+  4️⃣  "Layanan"
+      - Klik: "Tambah Layanan" → Isi form → "Simpan"
+      
+  5️⃣  "Transparansi"
+      - Klik: "Tambah Transparansi" → Isi form → "Simpan"
+
+
+LANGKAH 4: Lihat perubahan di website (1 menit)
+────────────────────────────────────────────────
+Buka tab baru di browser:
+
+🌐 WEBSITE UTAMA
+  URL: http://localhost:5173/home
+  Lihat: Hero section, Statistik, Berita, Layanan
+  ✅ Data dari admin sudah otomatis tampil!
+
+👨‍💼 DASHBOARD KEPALA DESA
+  URL: http://localhost:5173/kades
+  Lihat: Statistik di "Ringkasan Desa"
+  ✅ Data dari admin sudah otomatis tampil!
+
+📰 HALAMAN BERITA
+  URL: http://localhost:5173/berita
+  ✅ Berita yang ditambah di admin sudah muncul!
+
+🛠️ HALAMAN LAYANAN
+  URL: http://localhost:5173/layanan
+  ✅ Layanan yang ditambah di admin sudah muncul!
+
+
+✅ DONE! Selesai dalam 5 menit! 🎉
+
+
+══════════════════════════════════════════════════════════════════════════════
+
+🎓 PENJELASAN SINGKAT
+═════════════════════════════════════════════════════════════════════════════
+
+Apa yang terjadi di belakang layar:
+
+1. Admin edit form di /admin/main
+2. Klik "Simpan" → State Context berubah
+3. Context otomatis save ke localStorage browser
+4. Semua component yang pakai Context render ulang
+5. Website /home, /berita, /kades otomatis menampilkan data baru
+6. Tidak perlu refresh browser! ⚡
+
+
+📱 URL PENTING
+═════════════════════════════════════════════════════════════════════════════
+
+Login:              http://localhost:5173/login
+Admin Dashboard:    http://localhost:5173/admin/main
+Website Utama:      http://localhost:5173/home
+Profil Desa:        http://localhost:5173/profil
+Berita:             http://localhost:5173/berita
+Layanan:            http://localhost:5173/layanan
+Transparansi:       http://localhost:5173/transparansi
+Dashboard Kades:    http://localhost:5173/kades
+
+
+🆘 JIKA ADA ERROR
+═════════════════════════════════════════════════════════════════════════════
+
+❌ "Cannot find module 'AppContext'"
+→ Cek: apakah folder src/context/AppContext.jsx sudah ada?
+→ Solusi: Buat folder context dan file AppContext.jsx jika belum ada
+
+❌ "useAppContext is not defined"
+→ Cek: Apakah sudah import { useAppContext } di component?
+→ Solusi: Tambah import:
+  import { useAppContext } from '../context/AppContext';
+
+❌ Data tidak tersimpan
+→ Cek: Apakah sudah klik tombol "Simpan"?
+→ Solusi: Buka DevTools (F12) → Application → Local Storage
+         Cari 'desaSembonData' dan lihat apakah ada data
+
+❌ Halaman website tidak update
+→ Solusi: 
+  1. Jangan refresh browser! Data otomatis update
+  2. Tunggu 1-2 detik setelah klik "Simpan"
+  3. Jika masih tidak update, buka console (F12)
+  4. Cek apakah ada error message
+
+
+📚 DOKUMENTASI LENGKAP
+═════════════════════════════════════════════════════════════════════════════
+
+File: PANDUAN_CONTEXT_API_LENGKAP.txt
+→ Penjelasan detail arsitektur
+→ Data flow diagram
+→ Contoh penggunaan di component
+→ Troubleshooting lengkap
+
+
+🔧 COMMAND PENTING
+═════════════════════════════════════════════════════════════════════════════
+
+Jalankan aplikasi (development):
+$ npm run dev
+
+Build untuk production:
+$ npm run build
+
+Lint cek:
+$ npm run lint
+
+
+═════════════════════════════════════════════════════════════════════════════
+Selamat menggunakan! Jika ada pertanyaan, baca PANDUAN_CONTEXT_API_LENGKAP.txt
+═════════════════════════════════════════════════════════════════════════════

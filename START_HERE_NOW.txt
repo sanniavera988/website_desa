@@ -1,0 +1,102 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 ULTIMATE QUICK START - LAKUKAN INI SEKARANG (5 MENIT)
+═══════════════════════════════════════════════════════════════════════════════
+
+MASALAH:
+Berita sudah ditambah, status "Dipublikasikan", alert sukses
+TAPI: Tidak muncul di website /home atau /berita
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SOLUSI CEPAT - PILIH SATU (Semuanya ~2-5 menit):
+
+═══════════════════════════════════════════════════════════════════════════════
+CARA 1: CEK FIREBASE CONSOLE (PALING LANGSUNG)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Buka tab browser baru
+2. Ketik: https://console.firebase.google.com/
+3. Login dengan akun yang sama
+4. Cari dan klik project: "website-desa-sembon"
+5. Di kiri, klik: "Firestore Database"
+6. Di tengah, klik collection: "berita"
+7. Lihat list berita, KLIK berita paling baru (paling atas)
+8. Di sebelah kanan, lihat field "status"
+   
+   CATAT: Nilainya berapa? Apakah "Dipublikasikan"?
+
+REPORT KE SAYA:
+✉️ "Status di Firebase: 'Dipublikasikan'" (atau apa nilainya)
+
+═══════════════════════════════════════════════════════════════════════════════
+CARA 2: CEK ADMIN DEBUG PAGE (PALING VISUAL)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Login admin di dashboard
+2. Di browser, tulis URL: /admin/debug-berita (tekan Enter)
+3. Halaman akan menampilkan 3 kotak dan 2 tabel
+4. CATAT dari kotak di atas:
+   - Total Berita: [berapa?]
+   - Dipublikasikan: [berapa?]
+   - Draft/Lainnya: [berapa?]
+5. SCREENSHOT halaman atau catat angka-angkanya
+
+REPORT KE SAYA:
+✉️ Total=X, Dipublikasikan=Y, Draft=Z
+    (atau screenshot)
+
+═══════════════════════════════════════════════════════════════════════════════
+CARA 3: CEK BROWSER CONSOLE (PALING TEKNIS)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Login admin
+2. Tekan F12 (keyboard shortcut)
+3. Di panel bawah, klik tab: "Console"
+4. Buat berita baru (tulis judul "TEST")
+5. Ubah status ke "Dipublikasikan"
+6. Klik "Tambah Berita"
+7. LIHAT Console, cari baris yang dimulai "📝 DEBUG:"
+8. CATAT: Apa nilai field "status" di sana?
+
+REPORT KE SAYA:
+✉️ Status di console: "Dipublikasikan" (atau apa nilainya)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SEKARANG, PILIH SALAH SATU CARA DI ATAS DAN LAKUKAN!
+
+Nanti report ke saya dengan format ✉️
+
+═══════════════════════════════════════════════════════════════════════════════
+
+JIKA SUDAH DAPAT DATA, SAYA AKAN:
+
+1. Analisa hasil Anda (2 menit)
+2. Identify masalahnya (langsung clear)
+3. Fix di code jika perlu (5-10 menit)
+4. Verify solusi (2 menit)
+5. Done! ✅
+
+═══════════════════════════════════════════════════════════════════════════════
+
+STATUS SIAGA:
+
+✓ Debug tools ready
+✓ Build success
+✓ Documentation complete
+⏳ Waiting for YOUR data
+
+═══════════════════════════════════════════════════════════════════════════════
+
+TIDAK PERLU BINGUNG, CUKUP:
+
+1. Pick CARA 1, 2, or 3 (pilih yg paling mudah)
+2. Lakukan sekarang (5 menit)
+3. Report hasil (1 baris)
+4. Done - saya analyze & fix
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Let's do this! 💪 Mulai sekarang!
+
+═══════════════════════════════════════════════════════════════════════════════

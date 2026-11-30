@@ -1,0 +1,116 @@
+Ringkasan Troubleshooting Berita Tidak Muncul di Website
+═══════════════════════════════════════════════════════════════════════════════
+
+STATUS SEKARANG:
+✅ Berita sudah ditambah via admin dashboard
+✅ Status diubah ke "Dipublikasikan"
+✅ Alert sukses muncul
+❌ Berita TIDAK muncul di /home atau /berita
+
+═══════════════════════════════════════════════════════════════════════════════
+
+APA YANG SUDAH SAYA PERSIAPKAN:
+
+1. Debug Page UI
+   Path: /admin/debug-berita
+   - Summary boxes (Total, Published, Draft)
+   - 2 comparison tables
+   - JSON export
+
+2. Console Debug Logging
+   - Admin form: Log data sebelum save
+   - Home page: Log warning jika kosong
+   - Berita page: Log warning jika kosong
+
+3. Diagnostic Tools
+   - Browser console scripts
+   - Step-by-step guides
+   - Firebase Console checklist
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SEKARANG YANG SAYA BUTUH: DATA KONKRET
+
+Pilih SATU cara termudah untuk Anda:
+
+OPSI A: Buka Firebase Console Langsung (1 menit)
+────────────────────────────────────────────────
+1. https://console.firebase.google.com/
+2. Project: website-desa-sembon
+3. Firestore Database → collection "berita"
+4. Lihat berita terbaru (yang baru Anda buat)
+5. Lihat field "status" - apa nilainya?
+
+REPORT FORMAT:
+- Total berita: [number]
+- Status berita terbaru: "[exact value]"
+- Judul: "[name]"
+
+OPSI B: Buka Debug Page Admin (1 menit)
+────────────────────────────────────────
+1. Admin dashboard
+2. Buka: /admin/debug-berita
+3. Lihat summary boxes: Total, Published, Draft
+4. Lihat 2 tabel
+
+REPORT FORMAT:
+- Screenshot debug page
+- Atau catat: Total=? Published=? Draft=?
+
+OPSI C: Console Script (2 menit)
+────────────────────────────────
+1. Admin dashboard
+2. F12 → Console
+3. Run diagnostic script (lihat file: CONSOLE_DIAGNOSTIC_SCRIPT.js)
+4. Lihat output table
+
+REPORT FORMAT:
+- Screenshot console output
+- Atau copy-paste table
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SETELAH DAPAT INFORMASI, SAYA BISA LANGSUNG TAHU:
+
+Skenario 1: Status = "Dipublikasikan" di Firebase tapi tidak muncul di website
+→ Code-side issue (query, permission, cache)
+→ Saya akan fix dari src/pages/home.jsx
+
+Skenario 2: Status = "Draft" atau "draft" atau ada typo
+→ Data tidak tersimpan dengan benar
+→ Solusi: Edit di Firebase atau re-create berita
+
+Skenario 3: Total berita = 0
+→ Berita tidak tersimpan sama sekali
+→ Check error saat tambah berita
+
+═══════════════════════════════════════════════════════════════════════════════
+
+FILES REFERENSI YANG SUDAH DIBUAT:
+
+- BACA_INI_DULU.txt (start here)
+- ACTION_PLAN_FINAL.md (step-by-step)
+- SUPER_SIMPLE_DIAGNOSTIC.md (simplest approach)
+- DIAGNOSTIC_LANGSUNG.md (direct testing)
+- CONSOLE_DIAGNOSTIC_SCRIPT.js (copy-paste to console)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+NEXT IMMEDIATE ACTION:
+
+1. Pilih OPSI A, B, atau C (mana yang paling mudah untuk Anda)
+2. Lakukan dalam 1-2 menit
+3. Collect informasi (screenshot atau catat)
+4. Report hasil ke saya dengan format yang ditunjukkan
+
+Dengan data itu, saya bisa langsung identify masalahnya dan fix! ✅
+
+═══════════════════════════════════════════════════════════════════════════════
+
+BUILD STATUS:
+✓ Build success (858ms)
+✓ 0 errors
+✓ All debug tools ready
+✓ Waiting for your data
+
+═══════════════════════════════════════════════════════════════════════════════

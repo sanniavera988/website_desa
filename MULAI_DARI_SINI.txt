@@ -1,0 +1,95 @@
+🎯 BERITA TIDAK MUNCUL DI WEBSITE - SOLUSI CEPAT
+
+═══════════════════════════════════════════════════════════════
+
+OPSI 1: TEST SUPER CEPAT (2 MENIT)
+───────────────────────────────────
+
+1. Buka: http://localhost:5173/admin/debug-berita
+   (Atau: /admin/debug-berita)
+
+2. Lihat 3 kotak di atas:
+   - Total Berita = ?
+   - Dipublikasikan = ?
+   - Draft/Lainnya = ?
+
+3. Lihat 2 tabel:
+   - Tabel 1 (Semua Berita): Ada berita? Status apa?
+   - Tabel 2 (Dipublikasikan): Ada berita yang sama?
+
+4. REPORT HASILNYA KE SAYA!
+
+═══════════════════════════════════════════════════════════════
+
+OPSI 2: TEST LENGKAP (10 MENIT)
+────────────────────────────────
+
+1. Admin buat berita:
+   - Ke /admin/beritaadmin
+   - Klik "Tambah Berita"
+   - Isi semua field
+   - STATUS: Ubah dari "Draft" ke "Dipublikasikan" ⚠️ PENTING
+   - Klik "Tambah Berita"
+   - Tunggu "Berita berhasil ditambahkan"
+
+2. Cek Console (F12):
+   - Cari "📝 DEBUG"
+   - Catat: Status value berapa?
+
+3. Buka Debug Page:
+   - /admin/debug-berita
+   - Lihat 2 tabel
+   - Catat: Ada berita di tabel 1 & 2?
+
+4. Cek Website:
+   - /home atau /berita
+   - Apakah berita muncul?
+
+5. REPORT SEMUA HASILNYA KE SAYA!
+
+═══════════════════════════════════════════════════════════════
+
+OPSI 3: MANUAL JIKA TAHU (1 MENIT)
+───────────────────────────────────
+
+1. Buka Firebase Console:
+   https://console.firebase.google.com/
+
+2. Pilih project: website-desa-sembon
+
+3. Firestore → Collection "berita"
+
+4. Lihat berita terbaru
+
+5. Cek field "status":
+   - Kalau "Draft" → Edit, ubah ke "Dipublikasikan"
+   - Kalau "Dipublikasikan" → Berita harus muncul di website
+
+═══════════════════════════════════════════════════════════════
+
+INFORMASI YANG DIBUTUHKAN:
+
+1. Debug page summary (3 numbers):
+   Total: ? | Dipublikasikan: ? | Draft: ?
+
+2. Tabel comparison:
+   - Semua Berita (Tabel 1): Ada? Status apa?
+   - Dipublikasikan (Tabel 2): Ada?
+
+3. Website:
+   - Berita muncul di /home? YES/NO
+   - Berita muncul di /berita? YES/NO
+
+4. Jika NO:
+   - Screenshot console warning (F12)
+   - Catat field "status" dari Firebase
+
+═══════════════════════════════════════════════════════════════
+
+BUILD STATUS: ✅ SUCCESS (858ms, 0 errors)
+DEBUG TOOLS: ✅ READY
+DOKUMENTASI: ✅ LENGKAP
+
+SIAP UNTUK TEST! 🚀
+
+═══════════════════════════════════════════════════════════════

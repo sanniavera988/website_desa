@@ -1,0 +1,91 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return signedIn()
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role
+        : null;
+    }
+
+    function isAdmin() {
+      return role() == 'admin';
+    }
+
+    function isStaff() {
+      return role() == 'admin' || role() == 'kades';
+    }
+
+    function shortText(value, maxLength) {
+      return value is string && value.size() <= maxLength;
+    }
+
+    // Data peran tidak boleh dibuat atau diubah dari aplikasi web.
+    match /users/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    // Warga boleh membuat pengajuan baru. Hanya petugas yang boleh membaca,
+    // memperbarui status, atau menghapus karena berisi NIK dan nomor WhatsApp.
+    match /pengajuan/{pengajuanId} {
+      allow create: if request.resource.data.status == 'Menunggu'
+        && request.resource.data.aktif == true
+        && shortText(request.resource.data.nama, 100)
+        && shortText(request.resource.data.nik, 32)
+        && shortText(request.resource.data.layanan, 150)
+        && shortText(request.resource.data.whatsapp, 32)
+        && shortText(request.resource.data.keperluan, 2000)
+        && request.resource.data.createdAt == request.time;
+      allow get, list, update, delete: if isStaff();
+    }
+
+    // Pesan kontak juga hanya dapat dibaca oleh petugas desa.
+    match /pesan/{pesanId} {
+      allow create: if request.resource.data.status == 'Baru'
+        && shortText(request.resource.data.nama, 100)
+        && shortText(request.resource.data.email, 254)
+        && shortText(request.resource.data.subjek, 200)
+        && shortText(request.resource.data.pesan, 3000)
+        && request.resource.data.createdAt == request.time;
+      allow get, list: if isStaff();
+      allow update, delete: if isAdmin();
+    }
+
+    // Konten publik hanya dapat dilihat jika sudah dipublikasikan.
+    // Admin yang membuat, mengubah, atau menghapus seluruh konten.
+    match /berita/{beritaId} {
+      allow get, list: if resource.data.status == 'Dipublikasikan' || isStaff();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /layanan/{layananId} {
+      allow get, list: if resource.data.title != null || isStaff();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /transparansi/{transparansiId} {
+      allow get, list: if resource.data.status == 'Dipublikasikan' || isStaff();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /perangkatDesa/{perangkatId} {
+      allow get, list: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /pengaturan/profilDesa {
+      allow get: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Semua koleksi/dokumen lain tertutup secara default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

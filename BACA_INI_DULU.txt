@@ -1,0 +1,125 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎯 BERITA TIDAK MUNCUL - DIAGNOSA CEPAT (BACA INI DULU!)
+═══════════════════════════════════════════════════════════════════════════════
+
+Anda sudah:
+✅ Ubah status ke "Dipublikasikan"
+✅ Alert sukses muncul
+❌ Tapi berita tidak muncul di website
+
+---
+
+SAYA BUTUH DATA KONKRET UNTUK DIAGNOSA. PILIH CARA TERMUDAH:
+
+═══════════════════════════════════════════════════════════════════════════════
+CARA 1: CEK FIREBASE CONSOLE (PALING MUDAH - 1 MENIT)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Buka: https://console.firebase.google.com/
+
+2. Pilih project: website-desa-sembon
+
+3. Klik "Firestore Database"
+
+4. Klik collection "berita"
+
+5. CATAT:
+   - Berapa jumlah berita? (lihat di title: "berita (X)" )
+   - Klik berita PALING BARU yang Anda buat tadi
+   - Lihat field "status" - apa nilainya?
+     Tulis PERSIS: "Dipublikasikan" atau "Draft" atau apa?
+
+6. SCREENSHOT atau REPORT HASILNYA KE SAYA dengan format:
+
+   Jumlah berita: ___
+   Field "status" berita terbaru: "___"
+   
+DONE! 🎯
+
+═══════════════════════════════════════════════════════════════════════════════
+CARA 2: CEK BROWSER CONSOLE (SEDIKIT LEBIH TEKNIS - 2 MENIT)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Login ke admin dashboard
+
+2. Buka F12 (Developer Tools)
+
+3. Tab: Console
+
+4. Copy-paste code ini (semua):
+
+────────────────────────────────────────────────────────────────────────────────
+
+const {collection, getDocs} = firebase.firestore;
+getDocs(collection(firebase.firestore().app.firestore, 'berita')).then(snap => {
+  console.log('📊 TOTAL BERITA:', snap.size);
+  snap.forEach(doc => {
+    const d = doc.data();
+    console.log(`${d.judul} → status: "${d.status}"`);
+  });
+});
+
+────────────────────────────────────────────────────────────────────────────────
+
+5. Tekan Enter
+
+6. LIHAT OUTPUT - CATAT HASILNYA
+
+7. REPORT KE SAYA:
+   - Berapa total?
+   - Status tiap berita apa?
+
+═══════════════════════════════════════════════════════════════════════════════
+CARA 3: CEK ADMIN DEBUG PAGE (VISUAL - 1 MENIT)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Login admin
+
+2. Buka URL: http://localhost:5173/admin/debug-berita
+
+3. Lihat 3 kotak di atas:
+   - Total Berita: ?
+   - Dipublikasikan: ?
+   - Draft/Lainnya: ?
+
+4. Lihat 2 tabel:
+   - Table 1 (Semua Berita): status apa?
+   - Table 2 (Dipublikasikan): ada berita?
+
+5. SCREENSHOT atau REPORT HASILNYA
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 YANG SAYA BUTUH DARI ANDA:
+
+- Berapa TOTAL berita di database?
+- Status berita terbaru apa? ("Dipublikasikan" atau "Draft"?)
+- Apakah ada typo/spasi di field status?
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SETELAH DAPAT INFO:
+
+Jika status = "Dipublikasikan":
+→ Saya akan analisa code-side issue
+→ Mungkin query/permission problem
+
+Jika status = "Draft":
+→ Status tidak tersimpan dengan benar
+→ Edit di Firebase atau re-create berita
+
+Jika status = sesuatu lain:
+→ Ada masalah di form/save logic
+→ Saya akan fix code-nya
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⏰ JANGAN TUNGGU LAMA:
+
+Pilih CARA 1 (paling mudah) atau CARA 3 (paling visual)
+Ambil screenshot atau catat hasilnya
+Kirim ke saya
+
+SAYA SIAP FIX DENGAN DATA ITU! 💪
+
+═══════════════════════════════════════════════════════════════════════════════

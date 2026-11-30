@@ -1,0 +1,21 @@
+Saya ingin memperbaiki website Desa Sembon yang sudah ada.
+
+Tolong perbaiki sistem Dashboard Admin agar seluruh konten yang dikelola melalui Dashboard Admin dapat diedit, disimpan, dan otomatis ditampilkan pada halaman Website Desa serta Dashboard Kepala Desa.
+
+Ketentuan:
+1. Admin dapat menambah, mengedit, dan menghapus isi konten website desa.
+2. Admin dapat mengedit informasi, statistik, pengumuman, dan konten yang ditampilkan pada Dashboard Kepala Desa.
+3. Setiap perubahan dari Dashboard Admin harus langsung diperbarui pada halaman yang terkait.
+4. Data harus tetap tersimpan meskipun halaman di-refresh.
+5. Gunakan React Context API dan LocalStorage untuk mengelola dan menyimpan data.
+6. Pastikan Website Desa, Dashboard Admin, dan Dashboard Kepala Desa menggunakan sumber data yang sama.
+7. Pertahankan desain, struktur folder, routing, sistem login, dan fitur yang sudah ada.
+8. Jangan membuat ulang website dari awal.
+9. Jangan menggunakan database atau backend.
+10. Pastikan semua fungsi tambah, edit, hapus, dan simpan berjalan dengan baik.
+
+Sebelum melakukan perubahan, periksa terlebih dahulu struktur project dan file yang berkaitan. Identifikasi penyebab konten Dashboard Admin tidak terhubung dengan Website Desa dan Dashboard Kepala Desa.
+
+Setelah itu, lakukan perbaikan langsung pada kode project yang sudah ada dan uji seluruh fungsinya.
+
+**Tujuan akhir:** Dashboard Admin menjadi pusat pengelolaan konten, sehingga apa pun yang diedit oleh Admin dapat muncul dan diperbarui secara otomatis pada Website Desa dan Dashboard Kepala Desa.

@@ -1,0 +1,83 @@
+import {
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowRightOnRectangleIcon,
+  Bars3Icon,
+  BanknotesIcon,
+  BellAlertIcon,
+  BuildingLibraryIcon,
+  BuildingOffice2Icon,
+  CalendarDaysIcon,
+  ChartBarIcon,
+  CheckCircleIcon,
+  ClipboardDocumentListIcon,
+  ClockIcon,
+  CurrencyDollarIcon,
+  DocumentTextIcon,
+  EnvelopeIcon,
+  ExclamationCircleIcon,
+  GlobeAltIcon,
+  HomeIcon,
+  InformationCircleIcon,
+  LightBulbIcon,
+  MapIcon,
+  MapPinIcon,
+  MagnifyingGlassIcon,
+  NewspaperIcon,
+  PencilSquareIcon,
+  PhoneIcon,
+  ScaleIcon,
+  TrashIcon,
+  UserGroupIcon,
+  UserIcon,
+  WrenchScrewdriverIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+
+const icons = {
+  arrowDown: ArrowDownIcon,
+  arrowLeft: ArrowLeftIcon,
+  arrowRight: ArrowRightIcon,
+  banknotes: BanknotesIcon,
+  bell: BellAlertIcon,
+  building: BuildingOffice2Icon,
+  menu: Bars3Icon,
+  calendar: CalendarDaysIcon,
+  chart: ChartBarIcon,
+  check: CheckCircleIcon,
+  clipboard: ClipboardDocumentListIcon,
+  clock: ClockIcon,
+  document: DocumentTextIcon,
+  edit: PencilSquareIcon,
+  envelope: EnvelopeIcon,
+  globe: GlobeAltIcon,
+  home: HomeIcon,
+  info: InformationCircleIcon,
+  lamp: LightBulbIcon,
+  logout: ArrowRightOnRectangleIcon,
+  map: MapIcon,
+  pin: MapPinIcon,
+  money: CurrencyDollarIcon,
+  news: NewspaperIcon,
+  phone: PhoneIcon,
+  scale: ScaleIcon,
+  search: MagnifyingGlassIcon,
+  service: BuildingLibraryIcon,
+  trash: TrashIcon,
+  user: UserIcon,
+  users: UserGroupIcon,
+  warning: ExclamationCircleIcon,
+  wrench: WrenchScrewdriverIcon,
+  close: XMarkIcon,
+};
+
+function Icon({ name, className = "w-6 h-6", ...props }) {
+  const HeroIcon = icons[name];
+
+  if (!HeroIcon) return null;
+
+  return <HeroIcon className={className} aria-hidden="true" {...props} />;
+}
+
+export default Icon;

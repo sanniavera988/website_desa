@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Firebase Storage rules untuk upload foto berita, profil, perangkat, website
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Semua orang boleh membaca file
+    match /{allPaths=**} {
+      allow read: if true;
+    }
+
+    // Folder berita: hanya pengguna yang login bisa upload
+    match /berita/{allPaths=**} {
+      allow write: if request.auth != null
+        && request.resource.size < 10 * 1024 * 1024 // maksimal 10MB
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null;
+    }
+
+    // Folder profil (foto kepala desa): hanya pengguna yang login
+    match /profil/{allPaths=**} {
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024 // maksimal 5MB
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null;
+    }
+
+    // Folder perangkat (foto perangkat desa): hanya pengguna yang login
+    match /perangkat/{allPaths=**} {
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024 // maksimal 5MB
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null;
+    }
+
+    // Folder website (gambar tentang desa): hanya pengguna yang login
+    match /website/{allPaths=**} {
+      allow write: if request.auth != null
+        && request.resource.size < 5 * 1024 * 1024 // maksimal 5MB
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null;
+    }
+
+    // Default: tidak boleh write ke folder lain
+    match /{allPaths=**} {
+      allow write: if false;
+    }
+  }
+}
