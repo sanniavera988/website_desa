@@ -160,20 +160,20 @@ function Layanan() {
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 ml-3">Panduan Pengajuan</h3>
                 </div>
-                <ol className="space-y-8 text-gray-700">
-                  <li className="flex items-start">
+                <ol className="space-y-24 text-gray-700">
+                  <li className="flex items-start py-2">
                     <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3">1</span>
                     Pilih layanan yang Anda butuhkan dari kartu di atas
                   </li>
-                  <li className="flex items-start">
+                  <li className="flex items-start py-2">
                     <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3">2</span>
                     Isi formulir pengajuan dengan data yang benar
                   </li>
-                  <li className="flex items-start">
+                  <li className="flex items-start py-2">
                     <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3">3</span>
                     Unggah dokumen yang diperlukan (jika ada)
                   </li>
-                  <li className="flex items-start">
+                  <li className="flex items-start py-2">
                     <span className="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold mr-3">4</span>
                     Pantau status pengajuan melalui nomor antrian
                   </li>

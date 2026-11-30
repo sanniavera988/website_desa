@@ -249,10 +249,10 @@ function Home() {
             membutuhkan informasi mengenai pelayanan dan kegiatan desa.
           </p>
           <button
-            onClick={() => navigate("/kontak")}
-            className="px-7 py-3 bg-black text-white rounded-lg font-semibold hover:bg-black/50 transition"
-          >
-            Hubungi Pemerintah Desa
+                      onClick={() => navigate("/kontak")}
+                      className="px-7 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition"
+                    >
+                      Hubungi Pemerintah Desa
           </button>
         </div>
       </section>
