@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { db, storage } from '../firebase';
+import { db } from '../firebase';
 import {
   addDoc,
   updateDoc,
@@ -10,7 +10,6 @@ import {
   query,
   orderBy
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { AppContext } from './AppContextDefinition';
 
 // Default Data
@@ -359,36 +358,70 @@ export function AppProvider({ children }) {
   };
 
   // BERITA
+  // Helper: Convert file to Base64 dengan kompresi
+  const fileToBase64 = (file, maxWidth = 800, quality = 0.7) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let { width, height } = img;
+          if (width > maxWidth) {
+            height = (height * maxWidth) / width;
+            width = maxWidth;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob(
+            (blob) => {
+              const reader2 = new FileReader();
+              reader2.onloadend = () => resolve(reader2.result); // base64 string
+              reader2.readAsDataURL(blob);
+            },
+            'image/jpeg',
+            quality
+          );
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  };
+
   const addBerita = async (berita, imageFile = null) => {
     console.log('📥 [addBerita] Called with:', { hasImage: !!imageFile, imageSize: imageFile?.size, imageType: imageFile?.type });
     let gambarUrl = '';
     
-    // 1. Upload gambar ke Firebase Storage jika ada
+    // 1. Convert gambar ke Base64 jika ada
     if (imageFile) {
       try {
-        const filename = `berita/${Date.now()}_${imageFile.name}`;
-        const storageRef = ref(storage, filename);
-        console.log('📤 [addBerita] Uploading to Storage:', filename);
-        const uploadResult = await uploadBytes(storageRef, imageFile);
-        console.log('✅ [addBerita] Upload bytes success:', uploadResult.metadata.fullPath);
-        gambarUrl = await getDownloadURL(storageRef);
-        console.log('✅ [addBerita] Gambar diupload ke Storage:', gambarUrl);
+        console.log('📤 [addBerita] Converting to Base64...');
+        gambarUrl = await fileToBase64(imageFile);
+        console.log('✅ [addBerita] Gambar dikonversi ke Base64, size:', Math.round(gambarUrl.length / 1024), 'KB');
+        if (gambarUrl.length > 900000) {
+          console.warn('⚠️ Base64 size besar (>900KB), mendekati limit Firestore 1MB');
+        }
       } catch (error) {
-        console.error('❌ [addBerita] Error upload gambar:', error);
-        throw new Error('Gagal upload gambar: ' + error.message, { cause: error });
+        console.error('❌ [addBerita] Error convert gambar:', error);
+        throw new Error('Gagal memproses gambar: ' + error.message, { cause: error });
       }
     }
 
-    // 2. Simpan ke Firestore dengan URL string
+    // 2. Simpan ke Firestore dengan Base64 string
     try {
-      console.log('📤 [addBerita] Saving to Firestore:', { hasGambar: !!gambarUrl, gambar: gambarUrl });
+      console.log('📤 [addBerita] Saving to Firestore:', { hasGambar: !!gambarUrl });
       const docRef = await addDoc(collection(db, 'berita'), {
         ...berita,
         gambar: gambarUrl,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       });
-      console.log('✅ [addBerita] Berita disimpan ke Firestore dengan ID:', docRef.id, 'gambar:', gambarUrl);
+      console.log('✅ [addBerita] Berita disimpan ke Firestore dengan ID:', docRef.id);
     } catch (error) {
       console.error('❌ [addBerita] Error menyimpan berita ke Firestore:', error);
       throw error;
@@ -399,28 +432,24 @@ export function AppProvider({ children }) {
     console.log('📥 [updateBerita] Called with:', { id, hasImage: !!imageFile, imageSize: imageFile?.size, imageType: imageFile?.type });
     const updatedBerita = { ...berita, updatedAt: new Date().toISOString() };
 
-    // 1. Upload gambar baru jika ada
+    // 1. Convert gambar baru ke Base64 jika ada
     if (imageFile) {
       try {
-        const filename = `berita/${id}/${Date.now()}_${imageFile.name}`;
-        const storageRef = ref(storage, filename);
-        console.log('📤 [updateBerita] Uploading to Storage:', filename);
-        const uploadResult = await uploadBytes(storageRef, imageFile);
-        console.log('✅ [updateBerita] Upload bytes success:', uploadResult.metadata.fullPath);
-        const gambarUrl = await getDownloadURL(storageRef);
-        console.log('✅ [updateBerita] Gambar diupdate ke Storage:', gambarUrl);
+        console.log('📤 [updateBerita] Converting to Base64...');
+        const gambarUrl = await fileToBase64(imageFile);
+        console.log('✅ [updateBerita] Gambar dikonversi ke Base64, size:', Math.round(gambarUrl.length / 1024), 'KB');
         updatedBerita.gambar = gambarUrl;
       } catch (error) {
-        console.error('❌ [updateBerita] Error upload gambar:', error);
-        throw new Error('Gagal upload gambar: ' + error.message, { cause: error });
+        console.error('❌ [updateBerita] Error convert gambar:', error);
+        throw new Error('Gagal memproses gambar: ' + error.message, { cause: error });
       }
     }
 
-    // 2. Update di Firestore dengan URL string
+    // 2. Update di Firestore dengan Base64 string
     try {
       console.log('📤 [updateBerita] Saving to Firestore:', { id, hasGambar: !!updatedBerita.gambar });
       await updateDoc(doc(db, 'berita', id), updatedBerita);
-      console.log('✅ [updateBerita] Berita diupdate dengan ID:', id, 'gambar:', updatedBerita.gambar);
+      console.log('✅ [updateBerita] Berita diupdate dengan ID:', id);
     } catch (error) {
       console.error('❌ [updateBerita] Error update berita di Firestore:', error);
       throw error;

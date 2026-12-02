@@ -95,57 +95,23 @@ function Layanan() {
         }
 
         return (
-      <div className="min-h-screen bg-gray-50">
-        <main className="w-full px-4 sm:px-6 lg:px-8 py-12">
+      <main className="page">
           {/* Detail Layanan Cards */}
-          <section className="mb-8 -mx-4 sm:-mx-6 lg:-mx-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 gap-6 px-4 sm:px-6 lg:px-8">
+          <section className="bg-gray-50 pt-6 pb-8">
+            <div className="container mx-auto px-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {layananList.map((layanan) => (
-                <div key={layanan.title} className="bg-white rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 border border-gray-200 overflow-hidden h-full">
-                  <div className="p-4">
-                    <div className="w-10 h-10 mx-auto mb-3 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <Icon name={layanan.icon} className="text-blue-600 w-5 h-5" />
+                <div key={layanan.title} className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden h-full">
+                  <div className="p-7 text-center">
+                    <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
+                      <Icon name={layanan.icon} className="text-blue-600 h-7 w-7" />
                     </div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-1 text-center">{layanan.title}</h4>
-                    <p className="text-gray-600 mb-3 text-center text-sm line-clamp-2">{layanan.description}</p>
-                    <div className="flex items-center justify-center text-xs text-gray-500 mb-3">
-                      <Icon name="clock" className="w-3 h-3 mr-1" />
-                      <span>Jam: {layanan.jam}</span>
-                    </div>
-                    
-                    {/* Sub-items */}
-                    {layanan.items && layanan.items.length > 0 && (
-                      <div className="border-t border-gray-100 pt-3">
-                        <h5 className="text-xs font-semibold text-gray-700 mb-2 text-center">Detail Layanan</h5>
-                        <ul className="space-y-1">
-                          {layanan.items.slice(0, 3).map((item, index) => (
-                            <li key={index} className="flex items-center justify-center gap-1 text-xs text-gray-600">
-                              <Icon name="check-circle" className="text-green-500 w-3 h-3" />
-                              <span className="line-clamp-1">{item}</span>
-                            </li>
-                          ))}
-                          {layanan.items.length > 3 && (
-                            <li className="flex items-center justify-center gap-1 text-xs text-gray-400">
-                              <span>+{layanan.items.length - 3} item lainnya</span>
-                            </li>
-                          )}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                  <div className="px-4 pb-4 pt-0 border-t border-gray-100">
-                    <button
-                      onClick={() => {
-                        setFormData({...formData, jenisLayanan: layanan.title});
-                        document.getElementById('form-pengajuan').scrollIntoView({behavior: 'smooth'});
-                      }}
-                      className="w-full bg-blue-600 text-white py-2 px-3 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-300 text-sm"
-                    >
-                      Ajukan Layanan Ini
-                    </button>
+                    <h4 className="text-lg font-bold text-gray-900 mb-3 text-center">{layanan.title}</h4>
+                    <p className="text-gray-600 text-sm leading-relaxed text-center">{layanan.description}</p>
                   </div>
                 </div>
               ))}
+              </div>
             </div>
           </section>
 
@@ -366,7 +332,6 @@ function Layanan() {
             </div>
           </section>
         </main>
-      </div>
   );
 }
 

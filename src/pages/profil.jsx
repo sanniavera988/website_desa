@@ -26,7 +26,7 @@ function Profile() {
   return (
     <main className="page">
       {/* ABOUT & VISION/MISSION SECTION */}
-      <section className="pt-20 pb-8 bg-white">
+      <section className="pt-6 pb-8 bg-white">
         <div className="container mx-auto px-6">
           <div className="space-y-24">
             {/* Tentang Desa */}
