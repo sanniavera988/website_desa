@@ -397,29 +397,14 @@ function ProfilDesaAdmin() {
         </nav>
 
         {/* LOGOUT */}
-        <div className="p-4 border-t border-gray-100 flex-shrink-0">
-
+        <div className="border-t border-gray-100 p-4">
           <button
             onClick={() => navigate("/login")}
-            className="
-              w-full
-              flex
-              items-center
-              gap-3
-              px-4
-              py-3
-              rounded-xl
-              text-sm
-              font-semibold
-              text-red-600
-              hover:bg-red-50
-              transition
-            "
+            className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
           >
             <Icon name="logout" className="h-5 w-5" />
             Keluar
           </button>
-
         </div>
 
       </aside>

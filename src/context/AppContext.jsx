@@ -10,7 +10,7 @@ import {
   query,
   orderBy
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { AppContext } from './AppContextDefinition';
 
 // Default Data
@@ -334,9 +334,12 @@ export function AppProvider({ children }) {
           }
           return prev;
         });
+      } else {
+        console.log('📥 websiteContent dokumen tidak ada - initialize dengan default');
       }
     }, (error) => {
-      console.error('❌ Error listening to websiteContent:', error);
+      console.warn('⚠️ Warning listening to websiteContent:', error.code, error.message);
+      // Jangan throw error, cukup log warning - dokumen mungkin belum dibuat
     });
 
     return () => {
@@ -360,7 +363,7 @@ export function AppProvider({ children }) {
     console.log('📥 [addBerita] Called with:', { hasImage: !!imageFile, imageSize: imageFile?.size, imageType: imageFile?.type });
     let gambarUrl = '';
     
-    // 1. Upload gambar ke Firebase Storage DULU (jika ada)
+    // 1. Upload gambar ke Firebase Storage jika ada
     if (imageFile) {
       try {
         const filename = `berita/${Date.now()}_${imageFile.name}`;
@@ -372,23 +375,13 @@ export function AppProvider({ children }) {
         console.log('✅ [addBerita] Gambar diupload ke Storage:', gambarUrl);
       } catch (error) {
         console.error('❌ [addBerita] Error upload gambar:', error);
-        // More specific error messages
-        if (error.code === 'storage/unauthorized' || error.code === 'storage/permission-denied') {
-          throw new Error('PERMISSION_DENIED: Firebase Storage rules menolak upload. Cek rules di Firebase Console > Storage > Rules. Pastikan allow write pada folder berita/.', { cause: error });
-        }
-        if (error.code === 'storage/canceled') {
-          throw new Error('UPLOAD_CANCELED: Upload dibatalkan.', { cause: error });
-        }
-        if (error.code === 'storage/quota-exceeded') {
-          throw new Error('QUOTA_EXCEEDED: Storage penuh.', { cause: error });
-        }
-        throw new Error('Gagal mengupload gambar: ' + error.message, { cause: error });
+        throw new Error('Gagal upload gambar: ' + error.message, { cause: error });
       }
     }
 
-    // 2. Simpan ke Firestore SEKALI dengan URL gambar (atomic)
+    // 2. Simpan ke Firestore dengan URL string
     try {
-      console.log('📤 [addBerita] Saving to Firestore:', { hasGambar: !!gambarUrl, gambarUrl });
+      console.log('📤 [addBerita] Saving to Firestore:', { hasGambar: !!gambarUrl, gambar: gambarUrl });
       const docRef = await addDoc(collection(db, 'berita'), {
         ...berita,
         gambar: gambarUrl,
@@ -398,40 +391,15 @@ export function AppProvider({ children }) {
       console.log('✅ [addBerita] Berita disimpan ke Firestore dengan ID:', docRef.id, 'gambar:', gambarUrl);
     } catch (error) {
       console.error('❌ [addBerita] Error menyimpan berita ke Firestore:', error);
-      // DEBUG: Log full error object
-      console.error('🔍 [addBerita] Full error:', {
-        code: error?.code,
-        message: error?.message,
-        name: error?.name,
-        stack: error?.stack,
-        cause: error?.cause
-      });
-      // Rollback: hapus gambar dari Storage jika gagal simpan Firestore
-      if (gambarUrl) {
-        try {
-          const imageRef = ref(storage, gambarUrl);
-          await deleteObject(imageRef);
-        } catch (rollbackError) {
-          console.error('❌ [addBerita] Rollback gagal:', rollbackError);
-        }
-      }
-      // More specific error messages
-      if (error.code === 'permission-denied' || error.code === 'PERMISSION_DENIED') {
-        throw new Error('PERMISSION_DENIED: Firestore rules menolak write. Cek rules di Firebase Console.', { cause: error });
-      }
-      if (error.code === 'unauthenticated' || error.code === 'UNAUTHENTICATED') {
-        throw new Error('UNAUTHENTICATED: Sesi login habis. Login ulang.', { cause: error });
-      }
       throw error;
     }
-    // 3. TIDAK update Context manual - biarkan onSnapshot handle sinkronisasi
   };
 
   const updateBerita = async (id, berita, imageFile = null) => {
     console.log('📥 [updateBerita] Called with:', { id, hasImage: !!imageFile, imageSize: imageFile?.size, imageType: imageFile?.type });
-    const updatedBerita = { ...berita, id, updatedAt: new Date().toISOString() };
+    const updatedBerita = { ...berita, updatedAt: new Date().toISOString() };
 
-    // 1. Upload gambar baru ke Firebase Storage DULU (jika ada)
+    // 1. Upload gambar baru jika ada
     if (imageFile) {
       try {
         const filename = `berita/${id}/${Date.now()}_${imageFile.name}`;
@@ -444,60 +412,23 @@ export function AppProvider({ children }) {
         updatedBerita.gambar = gambarUrl;
       } catch (error) {
         console.error('❌ [updateBerita] Error upload gambar:', error);
-        // More specific error messages
-        if (error.code === 'storage/unauthorized' || error.code === 'storage/permission-denied') {
-          throw new Error('PERMISSION_DENIED: Firebase Storage rules menolak upload. Cek rules di Firebase Console > Storage > Rules. Pastikan allow write pada folder berita/.', { cause: error });
-        }
-        if (error.code === 'storage/canceled') {
-          throw new Error('UPLOAD_CANCELED: Upload dibatalkan.', { cause: error });
-        }
-        if (error.code === 'storage/quota-exceeded') {
-          throw new Error('QUOTA_EXCEEDED: Storage penuh.', { cause: error });
-        }
-        throw new Error('Gagal mengupload gambar: ' + error.message, { cause: error });
+        throw new Error('Gagal upload gambar: ' + error.message, { cause: error });
       }
     }
 
-    // 2. Update di Firestore SEKALI dengan data lengkap
+    // 2. Update di Firestore dengan URL string
     try {
-      console.log('📤 [updateBerita] Saving to Firestore:', { id, hasGambar: !!updatedBerita.gambar, gambarUrl: updatedBerita.gambar });
-      const beritaDoc = doc(db, 'berita', id.toString());
-      await updateDoc(beritaDoc, updatedBerita);
-      console.log('✅ [updateBerita] Berita diupdate di Firestore:', id, 'gambar:', updatedBerita.gambar);
+      console.log('📤 [updateBerita] Saving to Firestore:', { id, hasGambar: !!updatedBerita.gambar });
+      await updateDoc(doc(db, 'berita', id), updatedBerita);
+      console.log('✅ [updateBerita] Berita diupdate dengan ID:', id, 'gambar:', updatedBerita.gambar);
     } catch (error) {
       console.error('❌ [updateBerita] Error update berita di Firestore:', error);
-      // DEBUG: Log full error object
-      console.error('🔍 [updateBerita] Full error:', {
-        code: error?.code,
-        message: error?.message,
-        name: error?.name,
-        stack: error?.stack,
-        cause: error?.cause
-      });
       throw error;
     }
-    // 3. TIDAK update Context manual - biarkan onSnapshot handle sinkronisasi
   };
 
   const deleteBerita = async (id) => {
-    // 1. Ambil data berita untuk hapus gambar dari Storage (jika ada)
-    const beritaToDelete = data.berita?.find(b => b.id === id);
-    if (beritaToDelete?.gambar) {
-      try {
-        // Extract path dari URL Firebase Storage
-        const gambarUrl = beritaToDelete.gambar;
-        if (gambarUrl.includes('firebasestorage.googleapis.com')) {
-          const imageRef = ref(storage, gambarUrl);
-          await deleteObject(imageRef);
-          console.log('✅ Gambar dihapus dari Storage');
-        }
-      } catch (error) {
-        console.error('❌ Error hapus gambar dari Storage:', error);
-        // Lanjutkan hapus berita meski gagal hapus gambar
-      }
-    }
-
-    // 2. Hapus dari Firestore DULU
+    // Hapus dari Firestore
     try {
       const beritaDoc = doc(db, 'berita', id.toString());
       await deleteDoc(beritaDoc);
@@ -506,7 +437,7 @@ export function AppProvider({ children }) {
       console.error('❌ Error hapus berita dari Firestore:', error);
       throw error;
     }
-    // 3. TIDAK hapus dari Context manual - biarkan onSnapshot handle sinkronisasi
+    // onSnapshot akan handle sinkronisasi otomatis
   };
 
   // LAYANAN

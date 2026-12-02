@@ -2,6 +2,7 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
     function signedIn() {
       return request.auth != null;
     }
@@ -24,14 +25,11 @@ service cloud.firestore {
       return value is string && value.size() <= maxLength;
     }
 
-    // Data peran tidak boleh dibuat atau diubah dari aplikasi web.
     match /users/{userId} {
       allow get: if signedIn() && request.auth.uid == userId;
       allow list, create, update, delete: if false;
     }
 
-    // Warga boleh membuat pengajuan baru. Hanya petugas yang boleh membaca,
-    // memperbarui status, atau menghapus karena berisi NIK dan nomor WhatsApp.
     match /pengajuan/{pengajuanId} {
       allow create: if request.resource.data.status == 'Menunggu'
         && request.resource.data.aktif == true
@@ -44,7 +42,6 @@ service cloud.firestore {
       allow get, list, update, delete: if isStaff();
     }
 
-    // Pesan kontak juga hanya dapat dibaca oleh petugas desa.
     match /pesan/{pesanId} {
       allow create: if request.resource.data.status == 'Baru'
         && shortText(request.resource.data.nama, 100)
@@ -56,15 +53,13 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Konten publik hanya dapat dilihat jika sudah dipublikasikan.
-    // Admin yang membuat, mengubah, atau menghapus seluruh konten.
     match /berita/{beritaId} {
       allow get, list: if resource.data.status == 'Dipublikasikan' || isStaff();
       allow create, update, delete: if isAdmin();
     }
 
     match /layanan/{layananId} {
-      allow get, list: if resource.data.title != null || isStaff();
+      allow get, list: if resource.data.status == 'Aktif' || isStaff();
       allow create, update, delete: if isAdmin();
     }
 
@@ -80,6 +75,19 @@ service cloud.firestore {
 
     match /pengaturan/profilDesa {
       allow get: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // SINGLETON DOCUMENT: websiteContent di collection pengaturan
+    match /pengaturan/websiteContent {
+      allow get: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Collection websiteContent untuk future use (jika dibutuhkan multi-docs)
+    match /websiteContent/{contentId} {
+      allow get, list: if resource.data.status == 'Dipublikasikan'
+        || isStaff();
       allow create, update, delete: if isAdmin();
     }
 

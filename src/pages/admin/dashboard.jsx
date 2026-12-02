@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../../hooks/useAppContext";
+import Icon from "../../components/icon";
 
 import {
   ChartBarIcon,
@@ -11,12 +12,10 @@ import {
   BanknotesIcon,
   HomeIcon,
   UserGroupIcon,
-  ArrowRightOnRectangleIcon,
   UsersIcon,
   GlobeAltIcon,
   CheckCircleIcon,
   InformationCircleIcon,
-  ArrowLeftOnRectangleIcon,
   BuildingOffice2Icon,
 } from "@heroicons/react/24/outline";
 
@@ -217,12 +216,12 @@ function Admin() {
         </nav>
 
         {/* ================= LOGOUT ================= */}
-        <div className="p-4 border-t border-gray-100 flex-shrink-0">
+        <div className="border-t border-gray-100 p-4">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition"
+            className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
           >
-            <ArrowRightOnRectangleIcon className="h-5 w-5" />
+            <Icon name="logout" className="h-5 w-5" />
             Keluar
           </button>
         </div>
@@ -562,7 +561,7 @@ function Admin() {
                 onClick={() => navigate("/home")}
                 className="px-6 py-3 bg-white border border-red-200 text-red-600 rounded-xl text-sm font-semibold hover:bg-red-50 transition flex items-center gap-2"
               >
-                <ArrowLeftOnRectangleIcon className="w-5 h-5" />
+                <Icon name="logout" className="w-5 h-5" />
                 Keluar dari Dashboard
               </button>
             </div>

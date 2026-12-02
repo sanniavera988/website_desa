@@ -49,7 +49,7 @@ function Profile() {
 
             {/* Mewujudkan Visi Misi */}
             {profil.misiWujud && (
-              <div className="bg-gradient-to-r from-blue-100 to-blue-50 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-8">
+              <div className="bg-gradient-to-r from-blue-100 to-blue-50 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-0">
                 <h2 className="text-4xl font-bold text-gray-900 mb-4">Mewujudkan Visi Misi</h2>
                 <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-wrap">{profil.misiWujud}</p>
               </div>
@@ -59,10 +59,11 @@ function Profile() {
       </section>
 
       {/* DATA STATISTIK & WILAYAH SECTION */}
-      <section className="bg-gray-50 pt-1 pb-20">
+      <section className="bg-white pt-0 pb-20">
         <div className="container mx-auto px-6">
-          <SectionTitle title="Data Desa" subtitle="Data terkini yang dikelola Pemerintah Desa" />
-          <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <h3 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-1">Data Desa</h3>
+          <p className="text-center text-gray-600 text-base md:text-lg mb-6">Data terkini yang dikelola Pemerintah Desa</p>
+          <div className="mt-1 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {stats.map(([icon, value, label]) => (
               <div key={label} className="rounded-2xl bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
                 <Icon name={icon} className="mx-auto h-7 w-7 text-blue-600" />

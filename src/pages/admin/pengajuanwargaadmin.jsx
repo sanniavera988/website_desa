@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase";
 import { useFirestoreCollection } from "../../hooks/useFirestoreCollection";
+import Icon from "../../components/icon";
 import { CalendarDaysIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 import { AlertModal, useToast, ToastContainer } from "../../components/AlertModal";
 
@@ -14,7 +15,6 @@ import {
   CurrencyDollarIcon,
   HomeIcon,
   UsersIcon,
-  ArrowRightOnRectangleIcon,
   ClipboardDocumentCheckIcon,
   ClockIcon,
   ArrowPathIcon,
@@ -546,17 +546,9 @@ function PengajuanWargaAdmin() {
 
           <button
             onClick={() => navigate("/login")}
-            className="
-              w-full flex items-center gap-3
-              px-4 py-3
-              rounded-xl
-              text-sm font-semibold
-              text-red-600
-              hover:bg-red-50
-              transition
-            "
+            className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
           >
-            <ArrowRightOnRectangleIcon className="h-5 w-5" />
+            <Icon name="logout" className="h-5 w-5" />
             Keluar
           </button>
 

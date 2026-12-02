@@ -55,7 +55,6 @@ import {
   BanknotesIcon,
   HomeIcon,
   UsersIcon,
-  ArrowRightOnRectangleIcon,
   CheckCircleIcon,
   PencilSquareIcon,
   TrashIcon,
@@ -63,6 +62,7 @@ import {
   XMarkIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
+import Icon from "../../components/icon";
 
 function BeritaAdmin() {
   const navigate = useNavigate();
@@ -143,7 +143,6 @@ function BeritaAdmin() {
     const file = e.target.files[0];
     console.log("📁 File selected:", file?.name, file?.size, file?.type);
     if (file) {
-      // Validasi konsisten: 5MB max (sama dengan validasi submit)
       if (file.size > 5 * 1024 * 1024) {
         alert("Ukuran file maksimal 5MB. Silakan pilih file yang lebih kecil.");
         return;
@@ -152,52 +151,9 @@ function BeritaAdmin() {
         alert("Format file harus berupa gambar (JPG, PNG, WebP).");
         return;
       }
-
-      // Kompres gambar sebelum upload (max width 1200px, quality 0.8)
-      compressImage(file, 1200, 0.8).then((compressedFile) => {
-        console.log("✅ Compression success:", compressedFile.size);
-        setSelectedFile(compressedFile);
-        setImagePreview(URL.createObjectURL(compressedFile));
-        console.log("🗜️ Gambar dikompres:", {
-          original: file.size,
-          compressed: compressedFile.size,
-          ratio: ((compressedFile.size / file.size) * 100).toFixed(1) + "%"
-        });
-      }).catch((err) => {
-        console.error("❌ Gagal kompres gambar:", err);
-        // Fallback: gunakan file asli (sudah divalidasi < 5MB)
-        setSelectedFile(file);
-        setImagePreview(URL.createObjectURL(file));
-      });
+      setSelectedFile(file);
+      setImagePreview(URL.createObjectURL(file));
     }
-  };
-
-  // Fungsi kompres gambar client-side
-  const compressImage = (file, maxWidth, quality) => {
-    return new Promise((resolve) => {
-      const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
-      const img = new Image();
-      img.onload = () => {
-        // Hitung dimensi baru
-        let { width, height } = img;
-        if (width > maxWidth) {
-          height = (height * maxWidth) / width;
-          width = maxWidth;
-        }
-        canvas.width = width;
-        canvas.height = height;
-
-        // Draw dan kompres
-        ctx.drawImage(img, 0, 0, width, height);
-        canvas.toBlob(
-          (blob) => resolve(new File([blob], file.name, { type: file.type, lastModified: Date.now() })),
-          file.type,
-          quality
-        );
-      };
-      img.src = URL.createObjectURL(file);
-    });
   };
 
   // ===============================
@@ -210,9 +166,7 @@ function BeritaAdmin() {
     console.log("📝 handleSubmit triggered", {
       judul: form.judul,
       isi: form.isi,
-      hasFile: !!selectedFile,
-      fileSize: selectedFile?.size,
-      fileType: selectedFile?.type,
+      gambar: form.gambar,
       editingId
     });
 
@@ -248,20 +202,6 @@ function BeritaAdmin() {
       console.log("✅ Berita akan DIPUBLIKASIKAN - akan tampil di website");
     }
 
-    // Validasi file sebelum upload (hindari buang waktu)
-    if (selectedFile) {
-      if (selectedFile.size > 5 * 1024 * 1024) {
-        alert(
-          "Ukuran gambar maksimal 5MB. Silakan pilih gambar yang lebih kecil.",
-        );
-        return;
-      }
-      if (!selectedFile.type.startsWith("image/")) {
-        alert("Format file harus berupa gambar (JPG, PNG, WebP).");
-        return;
-      }
-    }
-
     setIsSubmitting(true);
     try {
       const beritaData = { ...form };
@@ -274,10 +214,7 @@ function BeritaAdmin() {
         tanggal: beritaData.tanggal,
         penulis: beritaData.penulis,
         isi: beritaData.isi ? beritaData.isi.substring(0, 50) + "..." : "",
-        gambar: beritaData.gambar || "(tidak ada)",
-        hasFile: !!selectedFile,
-        fileSize: selectedFile?.size,
-        fileType: selectedFile?.type,
+        gambar: beritaData.gambar || "(tidak ada URL)",
       });
 
       if (editingId !== null) {
@@ -313,13 +250,13 @@ function BeritaAdmin() {
         pesan.includes("PERMISSION_DENIED")
       ) {
         teks +=
-          "Akses ditolak (rules Firebase Storage). Pastikan rules mengizinkan write ke folder 'berita/'. Cek Firebase Console > Storage > Rules.";
+          "Akses ditolak. Cek Firebase Console > Firestore > Rules.";
       } else if (
         pesan.includes("quota") ||
         pesan.includes("QUOTA") ||
         pesan.toLowerCase().includes("storage")
       ) {
-        teks += "Kemungkinan penyimpanan Firebase penuh atau upload gagal.";
+        teks += "Kemungkinan Firestore penuh.";
       } else if (
         pesan.includes("network") ||
         pesan.includes("offline") ||
@@ -612,22 +549,9 @@ function BeritaAdmin() {
         <div className="p-4 border-t border-gray-100 flex-shrink-0">
           <button
             onClick={() => navigate("/login")}
-            className="
-              w-full
-              flex
-              items-center
-              gap-3
-              px-4
-              py-3
-              rounded-xl
-              text-sm
-              font-semibold
-              text-red-600
-              hover:bg-red-50
-              transition
-            "
+            className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
           >
-            <ArrowRightOnRectangleIcon className="h-5 w-5" />
+            <Icon name="logout" className="h-5 w-5" />
             Keluar
           </button>
         </div>

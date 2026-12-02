@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase";
 import { useFirestoreCollection } from "../../hooks/useFirestoreCollection";
+import Icon from "../../components/icon";
 
 import {
   ChartBarIcon,
@@ -12,7 +13,6 @@ import {
   BanknotesIcon,
   HomeIcon,
   UsersIcon,
-  ArrowRightOnRectangleIcon,
   MagnifyingGlassIcon,
   XMarkIcon,
   CheckCircleIcon,
@@ -365,16 +365,9 @@ function TransparansiAdmin() {
 
           <button
             onClick={() => navigate("/login")}
-            className="
-              w-full flex items-center gap-3
-              px-4 py-3 rounded-xl
-              text-sm font-semibold
-              text-red-600
-              hover:bg-red-50
-              transition
-            "
+            className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
           >
-            <ArrowRightOnRectangleIcon className="h-5 w-5" />
+            <Icon name="logout" className="h-5 w-5" />
             Keluar
           </button>
 
