@@ -26,7 +26,7 @@ function Profile() {
   return (
     <main className="page">
       {/* ABOUT & VISION/MISSION SECTION */}
-      <section className="py-20 bg-white">
+      <section className="pt-20 pb-8 bg-white">
         <div className="container mx-auto px-6">
           <div className="space-y-24">
             {/* Tentang Desa */}
@@ -59,11 +59,10 @@ function Profile() {
       </section>
 
       {/* DATA STATISTIK & WILAYAH SECTION */}
-      <section className="bg-white pt-0 pb-20">
+      <section className="bg-white pt-2 pb-20">
         <div className="container mx-auto px-6">
-          <h3 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-1">Data Desa</h3>
-          <p className="text-center text-gray-600 text-base md:text-lg mb-6">Data terkini yang dikelola Pemerintah Desa</p>
-          <div className="mt-1 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <SectionTitle title="Data Desa" subtitle="Data terkini yang dikelola Pemerintah Desa" />
+          <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {stats.map(([icon, value, label]) => (
               <div key={label} className="rounded-2xl bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
                 <Icon name={icon} className="mx-auto h-7 w-7 text-blue-600" />
@@ -73,8 +72,10 @@ function Profile() {
             ))}
           </div>
 
-          <SectionTitle title="Data Wilayah" subtitle="Informasi statistik wilayah administratif" className="mt-4" />
-          <div className="mt-1 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="mt-10">
+            <SectionTitle title="Data Wilayah" subtitle="Informasi statistik wilayah administratif" />
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {wilayah.map((item) => (
               <div key={item.label} className="rounded-2xl bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
                 <Icon name={item.icon} className="mx-auto h-7 w-7 text-blue-600" />

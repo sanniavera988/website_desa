@@ -10,7 +10,7 @@ function SectionTitle({ title, subtitle, center = true }) {
       </span>
 
       {/* Judul */}
-      <h2 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+      <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight block w-full" style={{ minHeight: '2.75rem', letterSpacing: 'normal' }}>
         {title}
       </h2>
 
