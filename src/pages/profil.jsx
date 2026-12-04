@@ -26,7 +26,7 @@ function Profile() {
   return (
     <main className="page">
       {/* ABOUT & VISION/MISSION SECTION */}
-      <section className="py-20 bg-white">
+      <section className="pt-6 pb-8 bg-white">
         <div className="container mx-auto px-6">
           <div className="space-y-24">
             {/* Tentang Desa */}
@@ -49,7 +49,7 @@ function Profile() {
 
             {/* Mewujudkan Visi Misi */}
             {profil.misiWujud && (
-              <div className="bg-gradient-to-r from-blue-100 to-blue-50 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-8">
+              <div className="bg-gradient-to-r from-blue-100 to-blue-50 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-0">
                 <h2 className="text-4xl font-bold text-gray-900 mb-4">Mewujudkan Visi Misi</h2>
                 <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-wrap">{profil.misiWujud}</p>
               </div>
@@ -59,10 +59,10 @@ function Profile() {
       </section>
 
       {/* DATA STATISTIK & WILAYAH SECTION */}
-      <section className="bg-gray-50 pt-1 pb-20">
+      <section className="bg-white pt-2 pb-20">
         <div className="container mx-auto px-6">
           <SectionTitle title="Data Desa" subtitle="Data terkini yang dikelola Pemerintah Desa" />
-          <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {stats.map(([icon, value, label]) => (
               <div key={label} className="rounded-2xl bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
                 <Icon name={icon} className="mx-auto h-7 w-7 text-blue-600" />
@@ -72,8 +72,10 @@ function Profile() {
             ))}
           </div>
 
-          <SectionTitle title="Data Wilayah" subtitle="Informasi statistik wilayah administratif" className="mt-4" />
-          <div className="mt-1 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="mt-10">
+            <SectionTitle title="Data Wilayah" subtitle="Informasi statistik wilayah administratif" />
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {wilayah.map((item) => (
               <div key={item.label} className="rounded-2xl bg-white p-6 text-center shadow-sm hover:shadow-md transition-shadow">
                 <Icon name={item.icon} className="mx-auto h-7 w-7 text-blue-600" />

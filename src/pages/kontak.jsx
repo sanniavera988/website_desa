@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
-import SectionTitle from "../components/sectiontitle";
 import Icon from "../components/icon";
 import { useFirestoreDocument } from "../hooks/useFirestoreDocument";
 
@@ -54,97 +53,91 @@ function Kontak() {
     <main className="page">
 
       {/* ================= INFORMASI KONTAK ================= */}
-      <section className="py-20 bg-white">
+      <section className="bg-gray-50 pt-6 pb-8">
         <div className="container mx-auto px-6">
 
-          <SectionTitle
-            title="Informasi Kontak Desa Sembon"
-            subtitle="Hubungi Pemerintah Desa Sembon untuk mendapatkan informasi,
-            pelayanan, maupun menyampaikan pertanyaan dan aspirasi."
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
             {/* Alamat */}
-            <div className="bg-gray-50 rounded-2xl p-7 text-center hover:shadow-lg transition">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden h-full">
+              <div className="p-7 text-center">
+                <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Icon name="pin" className="h-7 w-7 text-blue-600" />
+                </div>
 
-              <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
-                <Icon name="pin" className="h-7 w-7 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900 mb-3">
+                  Alamat
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {profil.alamat || "Kantor Desa"}
+                  <br />
+                  Kecamatan Karangrejo
+                  <br />
+                  Kabupaten Tulungagung
+                </p>
               </div>
-
-              <h3 className="text-lg font-bold text-gray-900 mb-3">
-                Alamat
-              </h3>
-
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {profil.alamat || "Kantor Desa"}
-                <br />
-                Kecamatan Karangrejo
-                <br />
-                Kabupaten Tulungagung
-              </p>
-
             </div>
 
             {/* Telepon */}
-            <div className="bg-gray-50 rounded-2xl p-7 text-center hover:shadow-lg transition">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden h-full">
+              <div className="p-7 text-center">
+                <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Icon name="phone" className="h-7 w-7 text-blue-600" />
+                </div>
 
-              <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
-                <Icon name="phone" className="h-7 w-7 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900 mb-3">
+                  Telepon
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {profil.telepon || "-"}
+                  <br />
+                  Senin - Jumat
+                  <br />
+                  08.00 - 15.00 WIB
+                </p>
               </div>
-
-              <h3 className="text-lg font-bold text-gray-900 mb-3">
-                Telepon
-              </h3>
-
-              <p className="text-gray-600 text-sm leading-relaxed">
-                {profil.telepon || "-"}
-                <br />
-                Senin - Jumat
-                <br />
-                08.00 - 15.00 WIB
-              </p>
-
             </div>
 
             {/* Email */}
-            <div className="bg-gray-50 rounded-2xl p-7 text-center hover:shadow-lg transition">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden h-full">
+              <div className="p-7 text-center">
+                <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Icon name="envelope" className="h-7 w-7 text-blue-600" />
+                </div>
 
-              <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
-                <Icon name="envelope" className="h-7 w-7 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900 mb-3">
+                  Email
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-relaxed break-words">
+                  {profil.email || "-"}
+                  <br />
+                  Kami siap membantu warga Desa Sembon
+                </p>
               </div>
-
-              <h3 className="text-lg font-bold text-gray-900 mb-3">
-                Email
-              </h3>
-
-              <p className="text-gray-600 text-sm leading-relaxed break-words">
-                {profil.email || "-"}
-                <br />
-                Kami siap membantu warga Desa Sembon
-              </p>
-
             </div>
 
             {/* Jam Pelayanan */}
-            <div className="bg-gray-50 rounded-2xl p-7 text-center hover:shadow-lg transition">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden h-full">
+              <div className="p-7 text-center">
+                <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
+                  <Icon name="clock" className="h-7 w-7 text-blue-600" />
+                </div>
 
-              <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
-                <Icon name="clock" className="h-7 w-7 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900 mb-3">
+                  Jam Pelayanan
+                </h3>
+
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Senin - Kamis
+                  <br />
+                  08.00 - 13.00 WIB
+                  <br />
+                  Jumat 08.00 - 11.00 WIB
+                </p>
               </div>
-
-              <h3 className="text-lg font-bold text-gray-900 mb-3">
-                Jam Pelayanan
-              </h3>
-
-              <p className="text-gray-600 text-sm leading-relaxed">
-                Senin - Kamis
-                <br />
-                08.00 - 13.00 WIB
-                <br />
-                Jumat 08.00 - 11.00 WIB
-              </p>
-
             </div>
 
           </div>

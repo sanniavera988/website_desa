@@ -14,7 +14,7 @@ function Transparansi() {
               {transparansi.length === 0 ? (
                 <p className="mt-10 text-center text-gray-500">Belum ada data transparansi yang dipublikasikan.</p>
               ) : (
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mt-6">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {transparansi.map((item) => (
                     <article key={item.id} className="rounded-2xl bg-white p-7 shadow-sm transition hover:shadow-lg">
                       <div className="mb-5 flex items-start justify-between gap-4">
