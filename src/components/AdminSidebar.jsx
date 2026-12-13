@@ -28,16 +28,16 @@ function AdminSidebar() {
   };
 
   return (
-    <aside data-admin-sidebar className="fixed inset-y-0 left-0 z-[70] hidden w-64 flex-col border-r border-gray-200 bg-white md:flex">
-      <button onClick={() => navigate("/admin")} className="flex h-20 items-center gap-3 border-b border-gray-100 px-5 text-left hover:bg-gray-50">
-        <img src="/logokab.jpg" alt="Logo Desa Sembon" className="h-11 w-11 rounded-full object-contain" />
+    <aside data-admin-sidebar className="fixed inset-y-0 left-0 z-[70] hidden w-64 flex-col border-r border-gray-200 bg-white md:flex overflow-hidden">
+      <button onClick={() => navigate("/admin")} className="flex h-20 items-center gap-2 border-b border-gray-200 px-4 text-left hover:bg-gray-50">
+        <img src="/logokab.jpg" alt="Logo Desa Sembon" className="h-9 w-9 rounded-full object-contain" />
         <div>
-          <h1 className="font-bold text-gray-900">Desa Sembon</h1>
-          <p className="text-xs text-gray-500">Admin Dashboard</p>
+          <h1 className="font-bold text-gray-900 text-sm">Desa Sembon</h1>
+          <p className="text-[10px] text-gray-500">Admin Dashboard</p>
         </div>
       </button>
 
-      <nav className="flex-1 overflow-y-auto p-4">
+      <nav className="flex-1 p-2.5 space-y-0.5 border-b border-gray-200">
         {menu.map((item) => {
           const isActive = item.matches?.includes(location.pathname) || location.pathname === item.path;
 
@@ -45,21 +45,21 @@ function AdminSidebar() {
             <button
               key={item.label}
               onClick={() => navigate(item.path)}
-              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${isActive ? "bg-blue-600 text-white shadow-sm" : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"}`}
+              className={`flex w-full items-center gap-2.5 rounded px-3 py-2 text-xs font-semibold transition-colors ${isActive ? "bg-blue-600 text-white shadow-sm" : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"}`}
             >
-              <Icon name={item.icon} className="h-5 w-5" />
+              <Icon name={item.icon} className="h-4 w-4" />
               {item.label}
             </button>
           );
         })}
       </nav>
 
-      <div className="border-t border-gray-100 p-4">
+      <div className="border-t border-gray-200 p-2.5">
         <button
           onClick={logout}
-          className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
+          className="flex w-full items-center gap-2.5 px-3 py-2 text-xs font-semibold text-red-600 transition-colors hover:text-red-700"
         >
-          <Icon name="logout" className="h-5 w-5" />
+          <Icon name="logout" className="h-4 w-4" />
           Keluar
         </button>
       </div>

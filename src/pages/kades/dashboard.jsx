@@ -14,8 +14,8 @@ import {
   DocumentTextIcon,
   EnvelopeIcon,
   InformationCircleIcon,
-  ArrowLeftIcon,
   ArrowRightIcon,
+  ArrowRightOnRectangleIcon,
 } from "@heroicons/react/24/outline";
 
 function Kades() {
@@ -48,12 +48,12 @@ function Kades() {
             </div>
 
             <button
-              onClick={() => navigate("/home")}
-              className="px-4 py-2.5 text-sm font-semibold text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition flex items-center gap-2"
-            >
-              <ArrowLeftIcon className="w-4 h-4" />
-              <span className="hidden sm:inline">Website Desa</span>
-            </button>
+                          onClick={() => navigate("/home")}
+                          className="px-4 py-2.5 text-sm font-semibold text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition flex items-center gap-2"
+                        >
+                          <ArrowRightOnRectangleIcon className="w-4 h-4" />
+                          <span className="hidden sm:inline">Keluar dari Dashboard Kades</span>
+                        </button>
           </div>
         </div>
       </header>
@@ -81,10 +81,10 @@ function Kades() {
           <div className="flex items-center justify-between mb-5">
             <div>
               <h2 className="text-xl font-bold text-gray-900">
-                Ringkasan Desa
+                Ringkasan Desa Sembon
               </h2>
               <p className="text-sm text-gray-500 mt-1">
-                Data singkat Desa Sembon
+                Data Singkat Dari Desa Sembon
               </p>
             </div>
           </div>
@@ -158,7 +158,7 @@ function Kades() {
               Menu Kepala Desa
             </h2>
             <p className="text-sm text-gray-500 mt-1">
-              Kelola dan pantau informasi Desa Sembon
+              Kelola & Pantau Informasi Dari Desa Sembon
             </p>
           </div>
 
@@ -178,7 +178,7 @@ function Kades() {
                             Persetujuan Layanan
                           </h3>
                           <p className="text-sm text-gray-500 leading-relaxed mb-5">
-                            Periksa dan pantau pengajuan layanan administrasi
+                            Periksa & pantau pengajuan layanan administrasi
                             masyarakat Desa Sembon.
                           </p>
                           <div className="mb-4 p-3 bg-blue-50 rounded-lg">
@@ -203,7 +203,7 @@ function Kades() {
                 <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">Aspirasi</span>
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Pesan Warga</h3>
-              <p className="text-sm text-gray-500 leading-relaxed mb-5">Lihat pesan dan pertanyaan yang dikirim warga melalui formulir kontak.</p>
+              <p className="text-sm text-gray-500 leading-relaxed mb-5">Lihat pesan & pertanyaan yang dikirim warga melalui formulir kontak.</p>
               <button onClick={() => navigate("/kades/pesanwargakades")} className="text-sm text-blue-600 font-semibold hover:text-blue-800 transition flex items-center gap-1">
                 Lihat Pesan <ArrowRightIcon className="w-4 h-4" />
               </button>
@@ -223,7 +223,7 @@ function Kades() {
                 Berita Desa
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-5">
-                Pantau berita dan informasi kegiatan terbaru
+                Pantau berita & informasi kegiatan terbaru
                 Desa Sembon.
               </p>
               <button
@@ -275,7 +275,7 @@ function Kades() {
                 Data Desa
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-5">
-                Lihat informasi statistik dan data Desa Sembon
+                Lihat informasi statistik & data Desa Sembon
                 secara ringkas.
               </p>
               <button
@@ -301,7 +301,7 @@ function Kades() {
                 Pembangunan Desa
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-5">
-                Pantau perkembangan pembangunan dan program
+                Pantau perkembangan pembangunan & program
                 Desa Sembon.
               </p>
               <button
@@ -327,7 +327,7 @@ function Kades() {
                 Laporan Desa
               </h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-5">
-                Lihat ringkasan laporan kegiatan dan pemerintahan
+                Lihat ringkasan laporan kegiatan & pemerintahan
                 Desa Sembon.
               </p>
               <button
@@ -379,9 +379,10 @@ function Kades() {
 
           <button
             onClick={() => navigate("/home")}
-            className="px-6 py-2.5 bg-white border border-red-200 text-red-500 rounded-lg text-sm font-semibold hover:bg-red-50 transition"
+            className="px-6 py-2.5 bg-white border border-red-200 text-red-500 rounded-lg text-sm font-semibold hover:bg-red-50 transition flex items-center gap-2"
           >
-            Keluar dari Dashboard
+            <ArrowRightOnRectangleIcon className="w-5 h-5" />
+            Keluar dari Dashboard Kades
           </button>
 
         </div>

@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import {
-  ArrowLeftIcon,
   ChartBarIcon,
   DocumentTextIcon,
   CheckCircleIcon,
   ClockIcon,
+  ArrowLeftIcon,
 } from "@heroicons/react/24/outline";
 
 function LaporanDesaKades() {
@@ -59,25 +59,23 @@ function LaporanDesaKades() {
       <div className="max-w-7xl mx-auto">
 
         {/* HEADER */}
-        <div className="mb-8">
-
+        <div className="flex items-start justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+              Laporan Desa
+            </h1>
+            <p className="text-gray-500 mt-2">
+              Informasi laporan kegiatan dan perkembangan Desa Sembon.
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => navigate("/kades")}
-            className="inline-flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 font-medium mb-5 transition"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-600 font-medium px-3 py-1.5 text-sm hover:bg-blue-50 hover:border-blue-700 hover:text-blue-700 transition shrink-0"
           >
-            <ArrowLeftIcon className="w-4 h-4" />
+            <ArrowLeftIcon className="w-4 h-4 flex-shrink-0" />
             Kembali ke Dashboard Kades
           </button>
-
-          <h1 className="text-3xl font-bold text-gray-900">
-            Laporan Desa
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Informasi laporan kegiatan dan perkembangan Desa Sembon.
-          </p>
-
         </div>
 
         {/* INFORMASI */}

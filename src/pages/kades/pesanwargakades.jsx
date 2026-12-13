@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useFirestoreCollection } from "../../hooks/useFirestoreCollection";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import Icon from "../../components/icon";
 
 function PesanWargaKades() {
@@ -19,8 +20,15 @@ function PesanWargaKades() {
     <main className="min-h-screen bg-gray-50 px-5 py-8 md:px-8">
       <div className="mx-auto max-w-6xl">
         <header className="mb-8 flex flex-wrap items-start justify-between gap-4">
-          <div><p className="text-sm font-semibold text-blue-600">DASHBOARD KEPALA DESA</p><h1 className="text-3xl font-bold text-gray-900">Pesan Warga</h1><p className="mt-2 text-gray-600">Lihat pesan yang dikirim warga melalui formulir kontak.</p></div>
-          <button onClick={() => navigate("/kades")} className="rounded-xl border border-gray-300 bg-white px-4 py-2.5 font-semibold text-gray-700 hover:bg-gray-50">Kembali ke Dashboard</button>
+          <div>
+            <p className="text-sm font-semibold text-blue-600">DASHBOARD KEPALA DESA</p>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Pesan Warga</h1>
+            <p className="mt-2 text-gray-600">Lihat pesan yang dikirim warga melalui formulir kontak.</p>
+          </div>
+          <button onClick={() => navigate("/kades")} className="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-600 font-medium px-3 py-1.5 text-sm hover:bg-blue-50 hover:border-blue-700 hover:text-blue-700 transition shrink-0">
+            <ArrowLeftIcon className="w-4 h-4 flex-shrink-0" />
+            Kembali ke Dashboard Kades
+          </button>
         </header>
 
         <section className="rounded-2xl bg-white p-6 shadow-sm">

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { BellIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { useFirestoreCollection } from "../../hooks/useFirestoreCollection";
 
 function PengajuanKades() {
@@ -11,28 +12,26 @@ function PengajuanKades() {
     <main className="min-h-screen bg-gray-50 p-6 md:p-10">
 
       {/* =====================================================
-          HEADER
-      ===================================================== */}
-      <div className="max-w-7xl mx-auto">
-
-        <div className="mb-8">
-
-          <button
-            onClick={() => navigate("/kades")}
-            className="text-sm text-blue-600 hover:text-blue-800 font-medium mb-4"
-          >
-            ← Kembali ke Dashboard Kades
-          </button>
-
-          <h1 className="text-3xl font-bold text-gray-900">
-            Pengajuan Layanan Online
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Informasi pengajuan layanan masyarakat Desa Sembon.
-          </p>
-
-        </div>
+                  HEADER
+              ===================================================== */}
+            <div className="max-w-7xl mx-auto">
+              <div className="flex items-start justify-between gap-4 mb-8">
+                <div>
+                  <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+                    Pengajuan Layanan Online
+                  </h1>
+                  <p className="text-gray-500 mt-2">
+                    Informasi pengajuan layanan masyarakat Desa Sembon.
+                  </p>
+                </div>
+                <button
+                  onClick={() => navigate("/kades")}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-600 text-blue-600 font-medium px-3 py-1.5 text-sm hover:bg-blue-50 hover:border-blue-700 hover:text-blue-700 transition shrink-0"
+                >
+                  <ArrowLeftIcon className="w-4 h-4 flex-shrink-0" />
+                  Kembali ke Dashboard Kades
+                </button>
+              </div>
 
 
         {/* =====================================================
@@ -316,7 +315,7 @@ function PengajuanKades() {
             </span>{" "}
 
             Halaman ini bersifat hanya untuk melihat informasi pengajuan.
-            Pengelolaan dan perubahan data pengajuan dilakukan oleh Admin Desa.
+            Pengelolaan & perubahan data pengajuan dilakukan oleh Admin Desa.
 
           </p>
 

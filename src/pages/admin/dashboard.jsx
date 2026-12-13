@@ -51,14 +51,14 @@ function Admin() {
       {/* =====================================================
           SIDEBAR
       ====================================================== */}
-      <aside className="hidden md:flex fixed top-0 left-0 w-64 h-screen bg-white border-r border-gray-200 flex-col z-50">
+      <aside className="hidden md:flex fixed top-0 left-0 w-64 h-screen bg-white border-r border-gray-200 flex-col z-50 overflow-hidden">
         {/* ================= LOGO ================= */}
         <button
           onClick={() => navigate("/login")}
-          className="h-20 px-5 flex items-center border-b border-gray-100 flex-shrink-0 w-full text-left hover:bg-gray-50 transition cursor-pointer"
+          className="h-20 px-4 flex items-center border-b border-gray-200 flex-shrink-0 w-full text-left hover:bg-gray-50 transition cursor-pointer"
           title="Kembali ke Login"
         >
-          <div className="w-11 h-11 rounded-full bg-white shadow-sm overflow-hidden p-1 flex-shrink-0">
+          <div className="w-9 h-9 rounded-full bg-white shadow-sm overflow-hidden p-1 flex-shrink-0">
             <img
               src="/logokab.jpg"
               alt="Logo Desa Sembon"
@@ -66,51 +66,51 @@ function Admin() {
             />
           </div>
 
-          <div className="ml-3">
-            <h1 className="font-bold text-gray-900">Desa Sembon</h1>
+          <div className="ml-2">
+            <h1 className="font-bold text-gray-900 text-sm">Desa Sembon</h1>
 
             <p className="text-xs text-gray-500">Admin Dashboard</p>
           </div>
         </button>
 
         {/* ================= MENU SIDEBAR ================= */}
-        <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+        <nav className="flex-1 p-3 space-y-1">
           {/* Dashboard */}
           <button
             onClick={() => handleMenu("dashboard", "/admin")}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "dashboard"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <ChartBarIcon className="h-5 w-5" />
+            <ChartBarIcon className="h-4 w-4" />
             Dashboard
           </button>
 
           {/* Berita */}
           <button
             onClick={() => handleMenu("berita", "/admin/beritaadmin")}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "berita"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <NewspaperIcon className="h-5 w-5" />
+            <NewspaperIcon className="h-4 w-4" />
             Berita
           </button>
 
           {/* Layanan */}
           <button
             onClick={() => handleMenu("layanan", "/admin/layananadmin")}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "layanan"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <DocumentTextIcon className="h-5 w-5" />
+            <DocumentTextIcon className="h-4 w-4" />
             Layanan
           </button>
 
@@ -119,25 +119,25 @@ function Admin() {
             onClick={() =>
               handleMenu("pengajuan", "/admin/pengajuanwargaadmin")
             }
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "pengajuan"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <ClipboardDocumentListIcon className="h-5 w-5" />
+            <ClipboardDocumentListIcon className="h-4 w-4" />
             Pengajuan Warga
           </button>
 
           <button
             onClick={() => handleMenu("pesan", "/admin/pesanwargaadmin")}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "pesan"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <EnvelopeIcon className="h-5 w-5" />
+            <EnvelopeIcon className="h-4 w-4" />
             Pesan Warga
           </button>
 
@@ -146,26 +146,26 @@ function Admin() {
             onClick={() =>
               handleMenu("transparansi", "/admin/transparansiadmin")
             }
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "transparansi"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <BanknotesIcon className="h-5 w-5" />
+            <BanknotesIcon className="h-4 w-4" />
             Transparansi
           </button>
 
           {/* Profil */}
           <button
             onClick={() => handleMenu("profil", "/admin/profildesaadmin")}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "profil"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <HomeIcon className="h-5 w-5" />
+            <HomeIcon className="h-4 w-4" />
             Profil Desa
           </button>
 
@@ -174,13 +174,13 @@ function Admin() {
             onClick={() =>
               handleMenu("pemerintahan", "/admin/pemerintahan-desa")
             }
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "pemerintahan"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <UsersIcon className="h-5 w-5" />
+            <UsersIcon className="h-4 w-4" />
             Pemerintahan Desa
           </button>
 
@@ -189,13 +189,13 @@ function Admin() {
             onClick={() =>
               handleMenu("dataSeed", "/admin/data-seed")
             }
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "dataSeed"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <CheckCircleIcon className="h-5 w-5" />
+            <CheckCircleIcon className="h-4 w-4" />
             Buat Data Sample
           </button>
 
@@ -204,24 +204,24 @@ function Admin() {
             onClick={() =>
               handleMenu("websiteContent", "/admin/website-content")
             }
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${
+            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition ${
               activeMenu === "websiteContent"
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-gray-600 hover:bg-blue-50 hover:text-blue-600"
             }`}
           >
-            <GlobeAltIcon className="h-5 w-5" />
+            <GlobeAltIcon className="h-4 w-4" />
             Konten Website
           </button>
         </nav>
 
         {/* ================= LOGOUT ================= */}
-        <div className="border-t border-gray-100 p-4">
+        <div className="border-t border-gray-200 p-3">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-3 px-4 py-3 text-sm font-semibold text-red-600 transition-colors hover:text-red-700"
+            className="flex w-full items-center gap-2 px-3 py-2 text-xs font-semibold text-red-600 transition-colors hover:text-red-700"
           >
-            <Icon name="logout" className="h-5 w-5" />
+            <Icon name="logout" className="h-4 w-4" />
             Keluar
           </button>
         </div>
