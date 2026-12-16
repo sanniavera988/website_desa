@@ -38,7 +38,7 @@ function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
             {/* Penduduk */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                        <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
                 <Icon name="users" className="h-7 w-7 text-blue-600" />
               </div>
@@ -49,7 +49,7 @@ function Home() {
             </div>
 
             {/* Kepala Keluarga */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                        <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
                 <Icon name="home" className="h-7 w-7 text-blue-600" />
               </div>
@@ -60,7 +60,7 @@ function Home() {
             </div>
 
             {/* Dusun */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                        <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
                 <Icon name="building" className="h-7 w-7 text-blue-600" />
               </div>
@@ -71,7 +71,7 @@ function Home() {
             </div>
 
             {/* RT */}
-            <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                        <div className="bg-white border border-gray-200 rounded-2xl p-7 text-center shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-blue-100 flex items-center justify-center">
                 <Icon name="pin" className="h-7 w-7 text-blue-600" />
               </div>
@@ -164,7 +164,7 @@ function Home() {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition">
+            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300">
               <Icon name="document" className="mb-4 h-8 w-8 text-blue-600" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Surat Keterangan
@@ -182,7 +182,7 @@ function Home() {
               </button>
             </div>
 
-            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition">
+            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300">
               <Icon name="home" className="mb-4 h-8 w-8 text-blue-600" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Administrasi Desa
@@ -200,7 +200,7 @@ function Home() {
               </button>
             </div>
 
-            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition">
+            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300">
               <Icon name="money" className="mb-4 h-8 w-8 text-blue-600" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Transparansi
@@ -217,7 +217,7 @@ function Home() {
               </button>
             </div>
 
-            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition">
+            <div className="bg-white p-7 rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300">
               <Icon name="phone" className="mb-4 h-8 w-8 text-blue-600" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">
                 Hubungi Desa

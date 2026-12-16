@@ -108,7 +108,7 @@ function LaporanDesaKades() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
 
           {/* Total */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-6">
 
             <div className="flex items-center justify-between">
 
@@ -133,7 +133,7 @@ function LaporanDesaKades() {
           </div>
 
           {/* Selesai */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-6">
 
             <div className="flex items-center justify-between">
 
@@ -162,7 +162,7 @@ function LaporanDesaKades() {
           </div>
 
           {/* Dalam Proses */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-6">
 
             <div className="flex items-center justify-between">
 
@@ -193,7 +193,7 @@ function LaporanDesaKades() {
         </div>
 
         {/* DAFTAR LAPORAN */}
-        <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden">
 
           <div className="p-6 border-b border-gray-100">
 

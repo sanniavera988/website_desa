@@ -16,7 +16,7 @@ function Transparansi() {
               ) : (
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {transparansi.map((item) => (
-                    <article key={item.id} className="rounded-2xl bg-white p-7 shadow-sm transition hover:shadow-lg">
+                    <article key={item.id} className="rounded-2xl bg-white p-7 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
                       <div className="mb-5 flex items-start justify-between gap-4">
                         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100">
                           <Icon name={item.kategori === "Pembangunan" ? "building" : "money"} className="h-6 w-6 text-blue-600" />

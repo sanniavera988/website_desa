@@ -30,26 +30,26 @@ function Profile() {
         <div className="container mx-auto px-6">
           <div className="space-y-24">
             {/* Tentang Desa */}
-            <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-8">
+            <div className="bg-white rounded-3xl p-10 md:p-16 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow mb-8">
               <h2 className="text-4xl font-bold text-gray-900 mb-4">Tentang Desa</h2>
               <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-wrap">{profil.sejarah || "Informasi sejarah desa belum tersedia"}</p>
             </div>
 
             {/* Visi */}
-            <div className="bg-gradient-to-r from-blue-100 to-blue-50 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-8">
+            <div className="bg-white rounded-3xl p-10 md:p-16 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow mb-8">
               <h2 className="text-4xl font-bold text-gray-900 mb-4">Visi</h2>
               <p className="text-lg text-gray-900 leading-relaxed">{profil.visi || "Visi belum ditetapkan"}</p>
             </div>
 
             {/* Misi */}
-            <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-8">
+            <div className="bg-white rounded-3xl p-10 md:p-16 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow mb-8">
               <h2 className="text-4xl font-bold text-gray-900 mb-4">Misi</h2>
               <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-wrap">{profil.misi || "Misi belum ditetapkan"}</p>
             </div>
 
             {/* Mewujudkan Visi Misi */}
             {profil.misiWujud && (
-              <div className="bg-gradient-to-r from-blue-100 to-blue-50 rounded-3xl p-10 md:p-16 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-shadow mb-0">
+              <div className="bg-white rounded-3xl p-10 md:p-16 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow mb-0">
                 <h2 className="text-4xl font-bold text-gray-900 mb-4">Mewujudkan Visi Misi</h2>
                 <p className="text-lg text-gray-900 leading-relaxed whitespace-pre-wrap">{profil.misiWujud}</p>
               </div>

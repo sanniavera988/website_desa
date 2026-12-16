@@ -55,10 +55,10 @@ function Admin() {
         {/* ================= LOGO ================= */}
         <button
           onClick={() => navigate("/login")}
-          className="h-20 px-4 flex items-center border-b border-gray-200 flex-shrink-0 w-full text-left hover:bg-gray-50 transition cursor-pointer"
+          className="h-28 px-4 flex items-center border-b border-gray-200 flex-shrink-0 w-full text-left hover:bg-gray-50 transition cursor-pointer"
           title="Kembali ke Login"
         >
-          <div className="w-9 h-9 rounded-full bg-white shadow-sm overflow-hidden p-1 flex-shrink-0">
+          <div className="w-12 h-12 rounded-full bg-white shadow-sm overflow-hidden p-1 flex-shrink-0">
             <img
               src="/logokab.jpg"
               alt="Logo Desa Sembon"
@@ -66,10 +66,10 @@ function Admin() {
             />
           </div>
 
-          <div className="ml-2">
-            <h1 className="font-bold text-gray-900 text-sm">Desa Sembon</h1>
+          <div className="ml-3">
+            <h1 className="font-bold text-gray-900 text-2xl">Desa Sembon</h1>
 
-            <p className="text-xs text-gray-500">Admin Dashboard</p>
+            <p className="text-base text-gray-500">Admin Dashboard</p>
           </div>
         </button>
 

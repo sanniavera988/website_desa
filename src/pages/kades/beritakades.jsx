@@ -85,7 +85,7 @@ function BeritaKades() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
 
           {/* TOTAL BERITA */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-6">
 
             <p className="text-sm text-gray-500">
               Total Berita
@@ -99,7 +99,7 @@ function BeritaKades() {
 
 
           {/* BERITA TERBARU */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-6">
 
             <p className="text-sm text-gray-500">
               Berita Terbaru
@@ -113,7 +113,7 @@ function BeritaKades() {
 
 
           {/* STATUS */}
-          <div className="bg-white rounded-2xl shadow-sm p-6">
+                    <div className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 p-6">
 
             <p className="text-sm text-gray-500">
               Status
@@ -156,10 +156,10 @@ function BeritaKades() {
             {beritaDipublikasikan.length > 0 ? (
               beritaDipublikasikan.map((item) => (
 
-                <div
-                  key={item.id}
-                  className="border border-gray-100 rounded-2xl overflow-hidden bg-white hover:shadow-md transition"
-                >
+                <article
+                                  key={item.id}
+                                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
+                                >
 
                   {/* =================================================
                       GAMBAR
@@ -219,7 +219,7 @@ function BeritaKades() {
 
                   </div>
 
-                </div>
+                </article>
 
               ))
             ) : (

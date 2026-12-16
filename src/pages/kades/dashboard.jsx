@@ -92,7 +92,7 @@ function Kades() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
 
             {/* Penduduk */}
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
                   <UsersIcon className="w-5 h-5 text-blue-600" />
@@ -106,7 +106,7 @@ function Kades() {
             </div>
 
             {/* KK */}
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
                   <HomeIcon className="w-5 h-5 text-green-600" />
@@ -120,7 +120,7 @@ function Kades() {
             </div>
 
             {/* Dusun */}
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-yellow-50 flex items-center justify-center">
                   <BuildingOffice2Icon className="w-5 h-5 text-yellow-600" />
@@ -134,7 +134,7 @@ function Kades() {
             </div>
 
             {/* RT */}
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+                        <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center">
                   <MapPinIcon className="w-5 h-5 text-purple-600" />
@@ -165,7 +165,7 @@ function Kades() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
             {/* Persetujuan Layanan */}
-                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-blue-200 transition">
+                                    <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
                           <div className="flex items-start justify-between mb-5">
                             <div className="w-11 h-11 rounded-lg bg-blue-50 flex items-center justify-center">
                               <ClipboardDocumentListIcon className="w-6 h-6 text-blue-600" />
@@ -195,7 +195,7 @@ function Kades() {
                         </div>
 
             {/* Pesan Warga */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-purple-200 transition">
+                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-start justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-purple-50 flex items-center justify-center">
                   <EnvelopeIcon className="w-6 h-6 text-purple-600" />
@@ -210,7 +210,7 @@ function Kades() {
             </div>
 
             {/* Berita */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-green-200 transition">
+                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-start justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-green-50 flex items-center justify-center">
                   <NewspaperIcon className="w-6 h-6 text-green-600" />
@@ -236,7 +236,7 @@ function Kades() {
             </div>
 
             {/* Transparansi */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-yellow-200 transition">
+                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-start justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-yellow-50 flex items-center justify-center">
                   <BanknotesIcon className="w-6 h-6 text-yellow-600" />
@@ -262,7 +262,7 @@ function Kades() {
             </div>
 
             {/* Data Desa */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-purple-200 transition">
+                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-start justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-purple-50 flex items-center justify-center">
                   <ChartBarIcon className="w-6 h-6 text-purple-600" />
@@ -288,7 +288,7 @@ function Kades() {
             </div>
 
             {/* Pembangunan */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-orange-200 transition">
+                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-start justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-orange-50 flex items-center justify-center">
                   <WrenchScrewdriverIcon className="w-6 h-6 text-orange-600" />
@@ -314,7 +314,7 @@ function Kades() {
             </div>
 
             {/* Laporan */}
-            <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-red-200 transition">
+                        <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-start justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center">
                   <DocumentTextIcon className="w-6 h-6 text-red-600" />
@@ -346,7 +346,7 @@ function Kades() {
         {/* ================= INFORMASI ================= */}
         <section className="mt-8">
 
-          <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
+                  <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-lg transition-shadow duration-300">
 
             <div className="flex items-start gap-4">
 

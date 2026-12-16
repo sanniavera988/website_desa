@@ -22,7 +22,7 @@ function Berita() {
           <section className="pt-6 pb-8 bg-white">
             <div className="container mx-auto px-6">
 
-                                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
+                                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {beritaDipublikasikan.map((item) => (
                           <NewsCard
