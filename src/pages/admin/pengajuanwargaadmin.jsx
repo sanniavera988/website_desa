@@ -1500,16 +1500,9 @@ function PengajuanWargaAdmin() {
                     Undangan Datang ke Kantor Desa
                   </p>
 
-                  <div className="space-y-2 text-sm">
-                    <div className="flex items-center gap-2 text-gray-800">
-                      <CalendarDaysIcon className="h-4 w-4 text-green-600 flex-shrink-0" />
-                      <span>{selectedPengajuan.undangan.tanggal}</span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-gray-800">
-                      <ClockIcon className="h-4 w-4 text-green-600 flex-shrink-0" />
-                      <span>Pukul {selectedPengajuan.undangan.jam} WIB</span>
-                    </div>
+                  <div className="flex items-center gap-2 text-sm text-gray-800">
+                    <CalendarDaysIcon className="h-4 w-4 text-green-600 flex-shrink-0" />
+                    <span>{selectedPengajuan.undangan.tanggal} · Pukul {selectedPengajuan.undangan.jam} WIB</span>
                   </div>
 
                   <button

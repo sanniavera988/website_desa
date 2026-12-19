@@ -1,10 +1,48 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { db, storage } from "../../firebase";
-import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
+import { db } from "../../firebase";
 import { useFirestoreCollection } from "../../hooks/useFirestoreCollection";
 import Icon from "../../components/icon";
+
+// Convert file to Base64
+const fileToBase64 = (file) => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+};
+
+// Compress image before Base64 conversion (max 800px, quality 0.8)
+const compressImage = (file, maxWidth = 800, quality = 0.8) => {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let { width, height } = img;
+        if (width > maxWidth) {
+          height = (height * maxWidth) / width;
+          width = maxWidth;
+        }
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => resolve(new File([blob], file.name, { type: "image/jpeg", lastModified: Date.now() })),
+          "image/jpeg",
+          quality
+        );
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+};
 
 function PemerintahanDesaAdmin() {
   const navigate = useNavigate();
@@ -13,42 +51,12 @@ function PemerintahanDesaAdmin() {
   const [editing, setEditing] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
-  const [uploading, setUploading] = useState(false);
 
   const resetForm = () => {
     setForm({ id: "", nama: "", jabatan: "", foto: "" });
     setEditing(false);
     setSelectedFile(null);
     setImagePreview(null);
-  };
-
-  // Compress image before upload (max 800px, quality 0.8)
-  const compressImage = (file, maxWidth = 800, quality = 0.8) => {
-    return new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          let { width, height } = img;
-          if (width > maxWidth) {
-            height = (height * maxWidth) / width;
-            width = maxWidth;
-          }
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-          canvas.toBlob(
-            (blob) => resolve(new File([blob], file.name, { type: "image/jpeg", lastModified: Date.now() })),
-            "image/jpeg",
-            quality
-          );
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
   };
 
   const handlePhoto = async (event) => {
@@ -76,42 +84,6 @@ function PemerintahanDesaAdmin() {
     setForm((current) => ({ ...current, foto: "" }));
   };
 
-  const uploadPhoto = async (file, oldPhotoUrl = null) => {
-    if (!file) return oldPhotoUrl || "";
-
-    // Hapus foto lama dari Firebase Storage (jika ada dan bukan DataURL)
-    if (oldPhotoUrl && oldPhotoUrl.startsWith("https://firebasestorage.googleapis.com")) {
-      try {
-        const oldRef = ref(storage, oldPhotoUrl);
-        await deleteObject(oldRef);
-        console.log("✅ Foto lama dihapus dari Storage");
-      } catch (err) {
-        console.warn("⚠️ Gagal hapus foto lama:", err);
-      }
-    }
-
-    setUploading(true);
-    try {
-      // Kompres gambar
-      const compressedFile = await compressImage(file);
-      console.log("📦 Foto dikompres:", { original: file.size, compressed: compressedFile.size });
-
-      // Upload ke Firebase Storage
-      const timestamp = Date.now();
-      const fileName = `perangkat/perangkat_${timestamp}_${compressedFile.name}`;
-      const storageRef = ref(storage, fileName);
-      await uploadBytes(storageRef, compressedFile);
-      const downloadURL = await getDownloadURL(storageRef);
-      console.log("✅ Foto diupload ke Storage:", downloadURL);
-      return downloadURL;
-    } catch (err) {
-      console.error("❌ Gagal upload foto:", err);
-      throw new Error("Gagal mengupload foto: " + err.message, { cause: err });
-    } finally {
-      setUploading(false);
-    }
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!form.nama.trim() || !form.jabatan.trim()) return;
@@ -121,8 +93,13 @@ function PemerintahanDesaAdmin() {
 
       // Upload foto baru jika ada file yang dipilih
       if (selectedFile) {
-        const oldFoto = editing ? form.foto : null;
-        fotoUrl = await uploadPhoto(selectedFile, oldFoto);
+        // Kompres gambar
+        const compressedFile = await compressImage(selectedFile);
+        console.log("📦 Foto dikompres:", { original: selectedFile.size, compressed: compressedFile.size });
+        
+        // Convert ke Base64
+        fotoUrl = await fileToBase64(compressedFile);
+        console.log("✅ Foto dikonversi ke Base64, size:", Math.round(fotoUrl.length / 1024), "KB");
       }
 
       const data = {
@@ -153,17 +130,6 @@ function PemerintahanDesaAdmin() {
 
   const handleDelete = async (id) => {
     if (window.confirm("Hapus data perangkat desa ini?")) {
-      // Cari item untuk hapus foto dari Storage
-      const item = perangkat.find((p) => p.id === id);
-      if (item?.foto && item.foto.startsWith("https://firebasestorage.googleapis.com")) {
-        try {
-          const photoRef = ref(storage, item.foto);
-          await deleteObject(photoRef);
-          console.log("✅ Foto dihapus dari Storage");
-        } catch (err) {
-          console.warn("⚠️ Gagal hapus foto:", err);
-        }
-      }
       await deleteDoc(doc(db, "perangkatDesa", id));
     }
   };
@@ -183,11 +149,11 @@ function PemerintahanDesaAdmin() {
           <button onClick={() => navigate("/admin/beritaadmin")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-blue-50 hover:text-blue-600">
             <Icon name="news" className="h-5 w-5" /> Berita
           </button>
-          <button onClick={() => navigate("/admin/layananadmin")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-blue-50 hover:text-blue-600">
-            <Icon name="document" className="h-5 w-5" /> Layanan
+          <button onClick={() => navigate("/admin/layanan-manage")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-blue-50 hover:text-blue-600">
+            <Icon name="document" className="h-5 w-5" /> Kelola Layanan
           </button>
           <button onClick={() => navigate("/admin/pengajuanwargaadmin")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-blue-50 hover:text-blue-600">
-            <Icon name="clipboard" className="h-5 w-5" /> Pengajuan Warga
+            <Icon name="clipboard" className="h-5 w-5" /> Pengajuan Layanan Warga
           </button>
           <button onClick={() => navigate("/admin/transparansiadmin")} className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 hover:bg-blue-50 hover:text-blue-600">
             <Icon name="money" className="h-5 w-5" /> Transparansi
@@ -246,11 +212,6 @@ function PemerintahanDesaAdmin() {
                   >
                     <Icon name="trash" className="h-4 w-4" />
                   </button>
-                  {uploading && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl">
-                      <div className="text-white text-sm font-medium">Mengupload...</div>
-                    </div>
-                  )}
                 </div>
               )}
               <input
@@ -258,7 +219,6 @@ function PemerintahanDesaAdmin() {
                 accept="image/*"
                 onChange={handlePhoto}
                 className="mt-2 block w-full text-sm text-gray-600 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:font-semibold file:text-blue-700"
-                disabled={uploading}
               />
             </label>
             <div className="flex gap-3 md:col-span-2">

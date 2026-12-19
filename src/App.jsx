@@ -35,7 +35,6 @@ import Login from "./pages/login";
 // =====================================================
 import Admin from "./pages/admin/dashboard";
 import BeritaAdmin from "./pages/admin/beritaadmin";
-import LayananAdmin from "./pages/admin/layananadmin";
 import LayananManage from "./pages/admin/layanan-manage";
 import PengajuanWargaAdmin from "./pages/admin/pengajuanwargaadmin";
 import PesanWargaAdmin from "./pages/admin/pesanwargaadmin";
@@ -206,19 +205,13 @@ function App() {
             element={<ProtectedRoute role="admin"><BeritaAdmin /></ProtectedRoute>}
           />
 
-          {/* Layanan Admin */}
-          <Route
-            path="/admin/layananadmin"
-            element={<ProtectedRoute role="admin"><LayananAdmin /></ProtectedRoute>}
-          />
-
           {/* Kelola Layanan */}
           <Route
             path="/admin/layanan-manage"
             element={<ProtectedRoute role="admin"><LayananManage /></ProtectedRoute>}
           />
 
-          {/* Pengajuan Warga Admin */}
+          {/* Pengajuan Layanan Warga Admin */}
           <Route
             path="/admin/pengajuanwargaadmin"
             element={<ProtectedRoute role="admin"><PengajuanWargaAdmin /></ProtectedRoute>}

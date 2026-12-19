@@ -9,9 +9,8 @@ import Icon from "./icon";
 const menu = [
   { label: "Dashboard", path: "/admin", icon: "chart", matches: ["/admin", "/admin/dashboard"] },
   { label: "Berita", path: "/admin/beritaadmin", icon: "news" },
-  { label: "Layanan", path: "/admin/layananadmin", icon: "document" },
   { label: "Kelola Layanan", path: "/admin/layanan-manage", icon: "wrench" },
-  { label: "Pengajuan Warga", path: "/admin/pengajuanwargaadmin", icon: "clipboard" },
+  { label: "Pengajuan Layanan Warga", path: "/admin/pengajuanwargaadmin", icon: "clipboard" },
   { label: "Pesan Warga", path: "/admin/pesanwargaadmin", icon: "envelope" },
   { label: "Transparansi", path: "/admin/transparansiadmin", icon: "money" },
   { label: "Profil Desa", path: "/admin/profildesaadmin", icon: "home" },

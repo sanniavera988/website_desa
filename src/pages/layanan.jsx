@@ -2,19 +2,21 @@ import { useState } from "react";
 import { useFirestoreCollection } from "../hooks/useFirestoreCollection";
 import { useLayananAdapter } from "../hooks/useLayananAdapter";
 import Icon from "../components/icon";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { db } from "../firebase";
 
 function Layanan() {
   const { data: layananData, loading, error } = useFirestoreCollection("layanan", "createdAt");
   const layananList = useLayananAdapter(layananData);
 
   const [formData, setFormData] = useState({
-    nama: "",
-    nik: "",
-    jenisLayanan: "",
-    whatsapp: "",
-    tanggal: "",
-    pesan: ""
-  });
+      nama: "",
+      nik: "",
+      jenisLayanan: "",
+      whatsapp: "",
+      tanggal: "",
+      keterangan: ""
+    });
   const [pengajuanStatus, setPengajuanStatus] = useState(null);
 
   const handleChange = (e) => {
@@ -35,40 +37,60 @@ function Layanan() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+      e.preventDefault();
 
-    if (
-      !formData.nama ||
-      !formData.nik ||
-      !formData.jenisLayanan ||
-      !formData.whatsapp ||
-      !formData.tanggal
-    ) {
-      alert("Mohon lengkapi semua data yang diperlukan!");
-      return;
-    }
+      if (
+        !formData.nama ||
+        !formData.nik ||
+        !formData.jenisLayanan ||
+        !formData.whatsapp ||
+        !formData.tanggal
+      ) {
+        alert("Mohon lengkapi semua data yang diperlukan!");
+        return;
+      }
 
-    const pengajuanBaru = {
-      id: Date.now(),
-      ...formData,
-      tanggalPengajuan: new Date().toLocaleDateString("id-ID"),
-      status: "Diproses",
-      nomorAntrian: Math.floor(Math.random() * 1000) + 1
+      const nomorAntrian = Math.floor(Math.random() * 1000) + 1;
+      const pengajuanBaru = {
+        nama: formData.nama,
+        nik: formData.nik,
+        layanan: formData.jenisLayanan,
+        whatsapp: formData.whatsapp,
+        keperluan: formData.pesan,
+        tanggal: formData.tanggal,
+        status: "Menunggu",
+        aktif: true,
+        nomorAntrian: nomorAntrian,
+        createdAt: serverTimestamp(),
+      };
+
+      try {
+        const docRef = await addDoc(collection(db, "pengajuan"), pengajuanBaru);
+      
+        // Update local state for immediate feedback
+        const pengajuanWithId = { 
+          id: docRef.id, 
+          ...pengajuanBaru, 
+          tanggalPengajuan: new Date().toLocaleDateString("id-ID") 
+        };
+        setPengajuanStatus(pengajuanWithId);
+      
+        setFormData({
+          nama: "",
+          nik: "",
+          jenisLayanan: "",
+          whatsapp: "",
+          tanggal: "",
+          pesan: ""
+        });
+
+        alert("Pengajuan layanan berhasil dikirim! Nomor antrian Anda: " + nomorAntrian);
+      } catch (err) {
+        console.error("Gagal mengirim pengajuan:", err);
+        alert("Gagal mengirim pengajuan. Silakan coba lagi.");
+      }
     };
-
-    setPengajuanStatus(pengajuanBaru);
-    setFormData({
-      nama: "",
-      nik: "",
-      jenisLayanan: "",
-      whatsapp: "",
-      tanggal: "",
-      pesan: ""
-    });
-
-    alert("Pengajuan layanan berhasil dikirim! Nomor antrian Anda: " + pengajuanBaru.nomorAntrian);
-  };
 
   if (loading) {
     return (
@@ -303,18 +325,18 @@ function Layanan() {
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Pesan / Keperluan Tambahan
-                </label>
-                <textarea
-                  name="pesan"
-                  value={formData.pesan}
-                  onChange={handleChange}
-                  rows="4"
-                  placeholder="Jelaskan keperluan Anda secara detail..."
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-                ></textarea>
-              </div>
+                              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                                Keterangan / Kenapa Memilih Layanan Tersebut <span className="text-red-500">*</span>
+                              </label>
+                              <textarea
+                                name="keterangan"
+                                value={formData.keterangan}
+                                onChange={handleChange}
+                                rows="4"
+                                placeholder="Jelaskan kenapa Anda memilih layanan ini dan keperluan detailnya..."
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                              ></textarea>
+                            </div>
             </div>
 
             <div className="bg-blue-50 rounded-lg p-4 mt-6">

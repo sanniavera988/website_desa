@@ -1,48 +1,35 @@
 rules_version = '2';
 
-// Firebase Storage rules untuk upload foto berita, profil, perangkat, website
 service firebase.storage {
   match /b/{bucket}/o {
-    // Semua orang boleh membaca file
-    match /{allPaths=**} {
-      allow read: if true;
+    // Helper: cek user login dan role admin/kades dari Firestore
+    function isAdminOrKades() {
+      return request.auth != null && 
+        (firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+         firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'kades');
     }
 
-    // Folder berita: hanya pengguna yang login bisa upload
-    match /berita/{allPaths=**} {
-      allow write: if request.auth != null
-        && request.resource.size < 10 * 1024 * 1024 // maksimal 10MB
-        && request.resource.contentType.matches('image/.*');
-      allow delete: if request.auth != null;
-    }
-
-    // Folder profil (foto kepala desa): hanya pengguna yang login
-    match /profil/{allPaths=**} {
-      allow write: if request.auth != null
-        && request.resource.size < 5 * 1024 * 1024 // maksimal 5MB
-        && request.resource.contentType.matches('image/.*');
-      allow delete: if request.auth != null;
-    }
-
-    // Folder perangkat (foto perangkat desa): hanya pengguna yang login
+    // Folder perangkat/ - untuk foto perangkat desa
     match /perangkat/{allPaths=**} {
-      allow write: if request.auth != null
-        && request.resource.size < 5 * 1024 * 1024 // maksimal 5MB
-        && request.resource.contentType.matches('image/.*');
-      allow delete: if request.auth != null;
+      allow read: if true;
+      allow write: if isAdminOrKades();
     }
 
-    // Folder website (gambar tentang desa): hanya pengguna yang login
-    match /website/{allPaths=**} {
-      allow write: if request.auth != null
-        && request.resource.size < 5 * 1024 * 1024 // maksimal 5MB
-        && request.resource.contentType.matches('image/.*');
-      allow delete: if request.auth != null;
+    // Folder berita/ - untuk foto berita
+    match /berita/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdminOrKades();
     }
 
-    // Default: tidak boleh write ke folder lain
+    // Folder transparansi/ - untuk file transparansi
+    match /transparansi/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdminOrKades();
+    }
+
+    // Default: deny all other paths
     match /{allPaths=**} {
-      allow write: if false;
+      allow read, write: if false;
     }
   }
 }

@@ -1301,7 +1301,7 @@ function BeritaAdmin() {
               {/* Isi Berita */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Isi Berita
+                  Inti Berita
                 </label>
 
                 <textarea
