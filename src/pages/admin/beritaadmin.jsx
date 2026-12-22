@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../../hooks/useAppContext";
+import { exportToExcel, exportToWord, EXPORT_COLUMNS } from "../../utils/export";
 
 // ===============================
 // HELPER FORMAT TANGGAL
@@ -805,14 +806,38 @@ function BeritaAdmin() {
             {/* ================= DAFTAR BERITA ================= */}
             <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
               {/* Header */}
-              <div className="p-6 border-b border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900">
-                  Daftar Berita
-                </h2>
+              <div className="p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900">
+                    Daftar Berita
+                  </h2>
 
-                <p className="text-sm text-gray-500 mt-1">
-                  {filteredBerita.length} berita ditemukan.
-                </p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {filteredBerita.length} berita ditemukan.
+                  </p>
+                </div>
+
+                {/* Export Buttons */}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => exportToExcel(filteredBerita, "data-berita", "Berita")}
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-green-50 text-green-700 text-sm font-semibold hover:bg-green-100 transition"
+                    disabled={filteredBerita.length === 0}
+                    title="Export ke Excel"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                    Excel
+                  </button>
+                  <button
+                    onClick={() => exportToWord(filteredBerita, "data-berita", "Data Berita Desa Sembon", EXPORT_COLUMNS.berita)}
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100 transition"
+                    disabled={filteredBerita.length === 0}
+                    title="Export ke Word"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                    Word
+                  </button>
+                </div>
               </div>
 
               {/* Desktop Table */}

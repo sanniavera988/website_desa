@@ -4,6 +4,49 @@ import { addDoc, collection, deleteDoc, doc, serverTimestamp, updateDoc } from "
 import { db } from "../../firebase";
 import { useFirestoreCollection } from "../../hooks/useFirestoreCollection";
 import Icon from "../../components/icon";
+import { exportToExcel, exportToWord, EXPORT_COLUMNS } from "../../utils/export";
+
+const BULAN = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember",
+];
+
+// "25 Agustus 2026" -> "2026-08-25" (format untuk input date)
+const keISO = (tanggalIndo) => {
+  if (!tanggalIndo) return "";
+  const match = tanggalIndo.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (!match) return "";
+  const bulanIndex = BULAN.findIndex(
+    (b) => b.toLowerCase() === match[2].toLowerCase(),
+  );
+  if (bulanIndex === -1) return "";
+  return `${match[3]}-${String(bulanIndex + 1).padStart(2, "0")}-${String(
+    match[1],
+  ).padStart(2, "0")}`;
+};
+
+// "2026-08-25" -> "25 Agustus 2026" (format tampilan yang disimpan)
+const keIndo = (iso) => {
+  if (!iso) return "";
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return "";
+  return `${Number(match[3])} ${BULAN[Number(match[2]) - 1]} ${match[1]}`;
+};
+
+const hariIniIndo = () => {
+  const now = new Date();
+  return `${now.getDate()} ${BULAN[now.getMonth()]} ${now.getFullYear()}`;
+};
 
 import {
   ChartBarIcon,
@@ -56,7 +99,7 @@ function TransparansiAdmin() {
     judul: "",
     jumlah: "",
     status: "Draft",
-    tanggal: "",
+    tanggal: hariIniIndo(),
     keterangan: "",
   });
 
@@ -97,7 +140,7 @@ function TransparansiAdmin() {
       judul: "",
       jumlah: "",
       status: "Draft",
-      tanggal: "",
+      tanggal: hariIniIndo(),
       keterangan: "",
     });
 
@@ -707,16 +750,39 @@ function TransparansiAdmin() {
 
             <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
 
-              <div className="p-6 border-b border-gray-100">
+              <div className="p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 
-                <h2 className="text-lg font-bold text-gray-900">
-                  Daftar Transparansi
-                </h2>
+                <div>
+                  <h2 className="text-lg font-bold text-gray-900">
+                    Daftar Transparansi
+                  </h2>
 
-                <p className="text-sm text-gray-500 mt-1">
-                  {filteredData.length} data ditemukan.
-                </p>
+                  <p className="text-sm text-gray-500 mt-1">
+                    {filteredData.length} data ditemukan.
+                  </p>
+                </div>
 
+                {/* Export Buttons */}
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => exportToExcel(filteredData, "data-transparansi", "Transparansi")}
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-green-50 text-green-700 text-sm font-semibold hover:bg-green-100 transition"
+                    disabled={filteredData.length === 0}
+                    title="Export ke Excel"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+                    Excel
+                  </button>
+                  <button
+                    onClick={() => exportToWord(filteredData, "data-transparansi", "Data Transparansi Desa Sembon", EXPORT_COLUMNS.transparansi)}
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100 transition"
+                    disabled={filteredData.length === 0}
+                    title="Export ke Word"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                    Word
+                  </button>
+                </div>
               </div>
 
               {/* DESKTOP */}
@@ -1216,18 +1282,16 @@ function TransparansiAdmin() {
                 </label>
 
                 <input
-                  type="text"
+                  type="date"
                   name="tanggal"
-                  value={form.tanggal}
-                  onChange={handleChange}
-                  placeholder="Contoh: 25 Agustus 2026"
-                  className="
-                    w-full px-4 py-3
-                    border border-gray-200
-                    rounded-xl text-sm
-                    outline-none
-                    focus:border-blue-500
-                  "
+                  value={keISO(form.tanggal)}
+                  onChange={(e) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      tanggal: keIndo(e.target.value),
+                    }))
+                  }
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
 
               </div>

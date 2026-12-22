@@ -230,16 +230,37 @@ function PemerintahanDesaAdmin() {
 
         <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {perangkat.map((item) => (
-            <article key={item.id} className="overflow-hidden rounded-2xl bg-white shadow-sm">
-              <div className="flex h-52 items-center justify-center bg-blue-50">
-                {item.foto ? <img src={item.foto} alt={item.nama} className="h-full w-full object-cover" /> : <Icon name="user" className="h-20 w-20 text-blue-300" />}
+            <article key={item.id} className="overflow-hidden bg-gray-50 rounded-2xl shadow-sm">
+              <div className="h-64 items-center justify-center bg-blue-100">
+                {item.foto ? (
+                  <img
+                    src={item.foto}
+                    alt={item.nama}
+                    className="w-full h-full object-cover rounded-t-2xl"
+                  />
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full">
+                    <Icon name="user" className="h-20 w-20 text-blue-300 mb-3" />
+                    <span className="text-sm text-gray-400">Foto belum ada</span>
+                  </div>
+                )}
               </div>
-              <div className="p-5">
-                <h2 className="text-lg font-bold text-gray-900">{item.nama}</h2>
-                <p className="mt-1 text-sm text-gray-600">{item.jabatan}</p>
-                <div className="mt-5 flex flex-col gap-3">
-                  <button onClick={() => handleEdit(item)} className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"><Icon name="edit" className="h-4 w-4" /> Edit</button>
-                  <button onClick={() => handleDelete(item.id)} className="inline-flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100"><Icon name="trash" className="h-4 w-4" /> Hapus</button>
+              <div className="p-6 pb-8">
+                <h2 className="text-lg font-bold text-gray-900 mb-1">{item.nama}</h2>
+                <p className="text-sm text-gray-500 mb-6">{item.jabatan}</p>
+                <div className="flex flex-col gap-2">
+                  <button
+                    onClick={() => handleEdit(item)}
+                    className="flex-1 rounded-lg bg-blue-50 px-3 py-2.5 text-sm font-semibold text-blue-600 hover:bg-blue-100 transition"
+                  >
+                    <Icon name="edit" className="h-4 w-4 mr-1" /> Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(item.id)}
+                    className="flex-1 rounded-lg bg-red-50 px-3 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-100 transition"
+                  >
+                    <Icon name="trash" className="h-4 w-4 mr-1" /> Hapus
+                  </button>
                 </div>
               </div>
             </article>
